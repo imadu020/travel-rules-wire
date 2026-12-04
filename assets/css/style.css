@@ -1,0 +1,19 @@
+/* Travel Rules Wire — hard deep teal-green #00695C on pure white. System fonts only. */
+:root{--accent:#00695C;--ink:#111;--muted:#555;--line:#e2e2e2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
+h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-spacing:-.02em}h2{font-size:1.4rem;margin:1.5em 0 .5em;font-weight:800}h3{font-size:1.08rem;margin:.4em 0}
+.lede{font-size:1.12rem;max-width:800px}.muted,.src{color:var(--muted);font-size:.9rem}.crumb{color:var(--muted);font-size:.92rem}.notes li{margin:.35em 0}
+.site-header{border-bottom:3px solid var(--accent);background:#fff;position:sticky;top:0;z-index:20}.header-in{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.22rem;text-decoration:none}.logo-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:var(--accent);color:#fff;border-radius:7px;font-weight:800}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.main-nav a{text-decoration:none;padding:7px 11px;border-radius:7px;font-weight:600;font-size:.95rem}.main-nav a:hover{background:#E0F2F1}.main-nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.hero{background:var(--ink);color:#fff;padding:48px 0 0}.hero h1{color:#fff;font-size:2.6rem}.hero .hl{background:var(--accent);color:#fff;padding:0 8px;border-radius:4px}.hero .lede{color:#eee}.hero-kicker{font-weight:700;letter-spacing:.08em;font-size:.82rem;color:#80CBC4}
+.search-label{display:block;font-weight:700;margin:22px 0 6px;max-width:640px}.search-label input{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;border:2px solid #fff;border-radius:8px;background:#fff;color:var(--ink)}
+#search-results{max-width:640px;padding-bottom:26px}#search-results a{color:#fff;display:block;padding:8px 0}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;color:var(--ink);border-top:4px solid var(--accent)}
+.glance-item{padding:14px 16px;border:1px solid var(--line)}.glance-item strong{display:block;color:var(--accent);font-size:1.02rem}.glance-item span{font-size:.9rem;color:var(--muted)}
+.page-head{padding-top:32px}.post-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 30px}
+.post-card{border:2px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:16px 18px}.post-card h3 a{text-decoration:none}.post-meta{color:var(--muted);font-size:.88rem;font-weight:600}
+.post{max-width:760px}.source-box{border:3px solid var(--accent);border-radius:10px;padding:6px 20px 16px;margin:28px 0;background:#fff}.source-box h2{margin-top:.7em}
+.site-footer{border-top:3px solid var(--accent);margin-top:44px;padding:24px 0 34px}.foot-links{margin:.8em 0}.foot-note{color:var(--muted);font-size:.9rem}
+@media(max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.post-grid{grid-template-columns:1fr}.glance{grid-template-columns:1fr 1fr}.main-nav{margin-left:0}}

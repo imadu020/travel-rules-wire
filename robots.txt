@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://travel-rules-wire.pages.dev/sitemap.xml

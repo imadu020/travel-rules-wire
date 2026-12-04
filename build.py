@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""Travel Rules Wire — static blog generator. Run: python3 build.py
+Colour: hard deep teal-green #00695C on pure white.
+The dated change-log for travel authorisations and digital arrival forms.
+Every post ends with the OFFICIAL government link only. Information only."""
+import json, os, html as H
+
+BASE = "https://travel-rules-wire.pages.dev"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CHECKED = "4 December 2026"
+CHECKED_LINE = "Checked on 4 Dec 2026"
+INDEXNOW_KEY = "b6ef091f4edcc6deeea36c14e9e69e4a"
+ACCENT = "#00695C"
+
+NAV = [("/", "Home"), ("/category/authorisations/", "Authorisations"),
+       ("/category/arrival-forms/", "Arrival Forms"), ("/category/scam-alerts/", "Scam Alerts"),
+       ("/about/", "About")]
+
+CATEGORIES = {
+    "authorisations": "Authorisations",
+    "arrival-forms": "Arrival Forms",
+    "scam-alerts": "Scam Alerts",
+}
+
+def P(*paras): return list(paras)
+
+POSTS = [
+ dict(slug="etias-no-start-date-december-2026",
+      title="ETIAS still has no start date: the December 2026 status, sourced",
+      date="2026-12-04", date_label="4 December 2026", cats=["authorisations"],
+      desc="As of December 2026 ETIAS is not in operation and has no confirmed start date. What the official EU portal says now, what changed, and what to do instead.",
+      official="https://travel-europe.europa.eu/etias_en", official_label="travel-europe.europa.eu — Official ETIAS portal (European Union)",
+      source="European Union — official ETIAS portal, travel-europe.europa.eu, read 4 December 2026",
+      body=[
+       ("h2","The short answer"),
+       ("p","ETIAS is not running. As of December 2026 there is no application form to fill in, no fee to pay, and no confirmed start date. If you are travelling to Europe on a visa-exempt passport in the coming months, you travel exactly as before — with one real change at the border itself, the Entry/Exit System, which is already live and covered below."),
+       ("p","That is not our reading of the rumours. It is the position stated on the European Union's own traveller portal at travel-europe.europa.eu: ETIAS is not in operation, and the EU will announce the specific start date several months in advance. No announcement of a specific date had been made when the Wire desk checked the portal on 4 December 2026."),
+       ("h2","What changed: the Q4 2026 window disappeared"),
+       ("p","For a long stretch, the official portal carried a planning window: ETIAS was expected to start in the last quarter of 2026, following the Entry/Exit System. That window shaped thousands of travel guides, airline pages and news stories — many of which still quote it as if it were a date."),
+       ("p","The window is no longer there. The current official wording promises only that the date will be announced several months before launch. The Wire desk treats that removal as the story: a planning window was withdrawn, and nothing has replaced it. Any site, video or post that still gives you a specific ETIAS start day or month is quoting an old page, a guess, or an invention — not the EU."),
+       ("p","A later Commission communication has referred to planning for a 2027 window in a specific national context. A planning reference is not a launch date, and we do not present it as one. When the EU publishes a specific date on the official portal, this post will be updated and the change logged with its source."),
+       ("h2","Why the delay keeps happening"),
+       ("p","ETIAS does not stand alone. It sits on top of the Entry/Exit System (EES), the EU's digital record of entries and exits that replaced passport stamps for short-stay visitors. EES itself was phased in from October 2025 and only became fully operational on 10 April 2026. ETIAS was always sequenced after EES had bedded in, so every slip in the border system pushed the authorisation system behind it."),
+       ("p","There is also a scale problem worth stating plainly. ETIAS will apply to visa-exempt visitors from more than 60 countries travelling to 30 European countries. Launching a pre-travel screening system at that scale, with carriers required to check authorisations before boarding, is not a switch the EU can flip quietly — which is precisely why it has promised several months of notice."),
+       ("h2","What is actually live at the European border now: EES"),
+       ("p","The change travellers do meet today is EES. Since 10 April 2026 the system has been fully operational at Schengen external borders: on a first entry, a border officer records fingerprints and a facial image, and entries and exits are logged digitally instead of by ink stamp. There is no EES application, no EES fee and no EES website form — anyone selling one is running a scam, a point we return to in our scam coverage."),
+       ("p","EES and ETIAS are routinely confused, including by otherwise careful guides. EES records you at the border and is already here. ETIAS, when it starts, will be permission checked before you travel. Confusing the two leads to the two commonest errors we see: travellers trying to 'apply for EES' in advance, and travellers believing ETIAS is already required because their fingerprints were taken."),
+       ("h2","What you should do now"),
+       ("p","First, nothing — in the specific sense that there is nothing to apply for and nothing to pay. Second, check your passport's validity and your Schengen short-stay allowance as you normally would; those rules have not changed. Third, if a website offers to sell you an ETIAS, an ETIAS 'pre-registration' or a place in an ETIAS queue, close it. There is no queue. The only official channel, when the system opens, will be the EU's own portal and app under the europa.eu domain."),
+       ("p","If your trip is months away, the sensible habit is a single re-check of the official portal a few weeks before you travel. The EU has committed to announcing the date several months ahead, so a genuine launch cannot ambush a traveller who checks once, late, in the right place."),
+       ("h2","How the Wire desk will cover the launch"),
+       ("p","We will not publish a start date until the official portal does. When it does, we will log the date, the transition arrangements and the fee in force — which, as our companion post explains, is already set in law at €20, not the €7 figure still circulating from the original 2018 regulation. Until then, this post's headline stands: no start date."),
+       ("p","Travelling soon and want to check what you actually need for your passport today? Our sister site ETA Atlas runs a free checker covering ETIAS, EES, the UK ETA, ESTA and more — see the link in the box below. For arrival forms rather than authorisations, Arrival Atlas covers the other half of the paperwork."),
+      ]),
+ dict(slug="etias-fee-20-euros-not-7",
+      title="The ETIAS fee is €20, not €7: the July 2025 law that set it",
+      date="2026-12-03", date_label="3 December 2026", cats=["authorisations"],
+      desc="The ETIAS fee is €20 by law — Delegated Regulation (EU) 2025/1411 of 16 July 2025 replaced the old €7 figure. Who pays, who is exempt, and why €7 persists.",
+      official="https://travel-europe.europa.eu/etias_en", official_label="travel-europe.europa.eu — Official ETIAS portal (European Union)",
+      source="Commission Delegated Regulation (EU) 2025/1411 of 16 July 2025 (EUR-Lex, Official Journal) and the official ETIAS portal, read 4 December 2026",
+      body=[
+       ("h2","The number, and the law behind it"),
+       ("p","When ETIAS eventually launches, an application will cost €20. Not €7. The €7 figure was real once — it was written into the original ETIAS regulation, Regulation (EU) 2018/1240, in 2018 — but it no longer is the law. On 16 July 2025 the European Commission adopted Delegated Regulation (EU) 2025/1411, which amended Article 18 of the 2018 regulation and replaced the fee with a single sentence: a travel authorisation fee of EUR 20 shall be paid by the applicant for each application."),
+       ("p","The delegated regulation was published in the Official Journal of the European Union in October 2025 and entered into force the following month. The Wire desk has read the text on EUR-Lex, the EU's official law database. There is no ambiguity in it, and no second figure hiding in an annex: €20 per application."),
+       ("h2","Why the Commission raised it"),
+       ("p","The reasoning given at the time was cost. The €7 figure was set in 2018 prices, for a system that was then expected to launch years earlier than it will. Development and operating costs rose, inflation moved, and the Commission used its delegated power under the original regulation to reset the fee so that the system's running costs are covered by the travellers who use it. One can agree or disagree with the policy; what is not in dispute is the legal result."),
+       ("p","The comparison the Commission itself invites is with peer systems. The UK ETA now costs £20. The US ESTA costs $40.62. Against those, a €20 authorisation lasting three years is no longer the outlier it would have been at €7 — a point worth holding in mind before treating the rise as uniquely European sharp practice."),
+       ("h2","Who pays — and who does not"),
+       ("p","The fee is per application, not per trip. An approved ETIAS is valid for three years, or until the passport used to apply expires, whichever comes first — so for most travellers €20 covers three years of short trips to 30 European countries. A new passport means a new application and a new fee."),
+       ("p","Not everyone pays. Applicants under 18 and over 70 are exempt from the fee, though they still need the authorisation itself when the system is live. Certain family members of EU citizens exercising free-movement rights are also exempt under the regulation. Everyone else should expect to pay exactly €20, once, on the official channel only — a detail that matters, because the gap between €20 and what look-alike sites charge is where the money is made off confused travellers."),
+       ("h2","Why €7 refuses to die"),
+       ("p","Three reasons. First, the original regulation is still the document most guides link to, and summaries written before July 2025 were never updated. Second, €7 was repeated for seven years, in every language, until it became the 'known' price. Third — and least charitably — an old, low official price is commercially useful to intermediaries: a site quoting '€7 official fee plus our service charge' can present a €60 total as if most of it were the state's. With the real fee at €20, that arithmetic collapses, which is exactly why the correction matters."),
+       ("p","Search results will keep showing €7 for some time. Treat any page that quotes it as a current price as a page that has not been checked since mid-2025 — and ask what else on it is stale. Dates are the tell: a fee claim without a checked-on date is a claim nobody has stood behind recently."),
+       ("h2","What to do with this today"),
+       ("p","Nothing is payable now, because ETIAS is not in operation and no application exists — our status post covers that in full. The €20 figure is for planning and for scam-spotting: when the system opens, €20 on the official europa.eu channel is the whole official cost. Any other total, at any time, includes somebody else's margin."),
+       ("p","When the launch date is finally announced, the fee question is already settled — unusually for this story, the price was fixed in law before the date was. Bookmark the official portal, ignore the €7 pages, and if you want the wider picture for your passport, ETA Atlas tracks every major authorisation system in one checker."),
+      ]),
+ dict(slug="uk-eta-20-pounds-enforcement-february-2026",
+      title="UK ETA at £20: strict enforcement since February 2026",
+      date="2026-12-02", date_label="2 December 2026", cats=["authorisations"],
+      desc="The UK ETA costs £20 since April 2026 and has been strictly enforced since 25 February 2026 — carriers check before boarding. Who needs one, who cannot have one.",
+      official="https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta", official_label="GOV.UK — Apply for an electronic travel authorisation (ETA)",
+      source="GOV.UK — ETA guidance and Home Office announcements, read 4 December 2026",
+      body=[
+       ("h2","Two dates that define the UK ETA today"),
+       ("p","The United Kingdom's Electronic Travel Authorisation is the most fully settled system the Wire desk covers, and its current shape is defined by two dates. On 25 February 2026, strict enforcement began: eligible visitors without an ETA could no longer expect to board. On 8 April 2026, the fee rose to £20. Everything else about the scheme — who needs it, how long it lasts, where to apply — hangs off those two facts."),
+       ("p","Before February 2026 there was a long, forgiving rollout. The scheme opened in stages from November 2023, extended to most non-European visa-exempt nationals in January 2025 and to European nationals in April 2025, but carriers were not yet turning people away as a matter of routine. That grace period is over. The Home Office's phrase for the current policy is 'no permission, no travel', and it is descriptive: airlines, ferry operators and international rail carriers check ETA status against Home Office records before boarding."),
+       ("h2","The fee: £10, then £16, now £20"),
+       ("p","The ETA launched at £10. It rose to £16 in April 2025, when the scheme extended to Europeans, and to £20 for applications made on or after 8 April 2026. GOV.UK states the current fee plainly, and also states the uncomfortable part plainly: there is no refund, even if the application is refused. Old prices dominate old guides, so the same rule applies here as with ETIAS — a page quoting £10 or £16 as the current price is a page that has not been re-checked."),
+       ("p","For the £20, an ETA lasts two years or until the passport it is linked to expires, whichever is sooner, and covers multiple visits of up to six months each. It is permission to travel, not a visa and not a guarantee of entry: a Border Force officer still decides admission on arrival, as GOV.UK's own guidance says."),
+       ("h2","Who needs one — and who cannot have one"),
+       ("p","The ETA is for visitors who do not need a visa for short stays — the Home Office put the number at 85 nationalities when it announced enforcement, including the United States, Canada, Australia, New Zealand and European countries. If your nationality needs a visa for the UK, the ETA is not your route at all; the visa system is."),
+       ("p","The sharpest edge case is dual citizens. British and Irish citizens do not need — and cannot be granted — an ETA. A dual British citizen travelling on a foreign passport alone can therefore be stuck in a way a foreign visitor cannot: the answer is to travel on a valid British passport, or on a foreign passport carrying a certificate of entitlement to the right of abode. This catches people out precisely because it is counter-intuitive, and it is the single most common UK ETA problem reported since enforcement began."),
+       ("h2","Applying without overpaying"),
+       ("p","There are exactly two official channels: the UK ETA app and GOV.UK. GOV.UK warns against websites that imitate government services and states that no other site or app can deliver a faster decision. Decisions are usually quick, but the official advice is to allow three working days — and since enforcement, you cannot travel on a pending application and fix it at the border. Apply when you book, not when you pack."),
+       ("p","Each traveller, babies included, needs their own ETA at £20 a head. Renewing a passport invalidates the ETA linked to the old one: a new passport means a new application and a second £20. Neither fact is hidden on GOV.UK, but both are routinely missed by families who budget for one fee per trip rather than one per person per passport."),
+       ("h2","The Wire desk verdict"),
+       ("p","Of the big authorisation systems, the UK ETA is the one where 'I did not know' has stopped working as an explanation. It is live, enforced at the departure gate rather than the arrivals desk, and priced at £20 on exactly two official channels. Check whether your passport needs one — ETA Atlas runs the cross-system check — and apply on GOV.UK or the official app in good time."),
+      ]),
+ dict(slug="esta-fee-40-62-september-2025",
+      title="ESTA now costs $40.62: what changed in September 2025",
+      date="2026-12-01", date_label="1 December 2026", cats=["authorisations"],
+      desc="ESTA rose from $21 to $40 on 30 September 2025 under Public Law 119-21, then to $40.62 by inflation adjustment in October 2026. The breakdown, sourced to CBP.",
+      official="https://esta.cbp.dhs.gov", official_label="esta.cbp.dhs.gov — Official ESTA application (U.S. Customs and Border Protection)",
+      source="U.S. Customs and Border Protection — official ESTA site and Federal Register fee notices under Public Law 119-21, read 4 December 2026",
+      body=[
+       ("h2","A fee that doubled — then kept moving"),
+       ("p","For years, an ESTA cost $21, a figure so stable it felt permanent. It is not the price any more. On 30 September 2025 the fee rose to $40, and after the inflation adjustments the law now requires, the official ESTA site charges $40.62 for an approved application — the figure in force since 16 October 2026. A refused application costs $10.62, the processing portion, which every applicant pays."),
+       ("p","ESTA — the Electronic System for Travel Authorization — is the online permission citizens of Visa Waiver Program countries need before travelling to the United States for tourism or business stays of up to 90 days without a visa. It is run by U.S. Customs and Border Protection (CBP), and the only official places to apply are esta.cbp.dhs.gov and CBP's official ESTA Mobile app."),
+       ("h2","The law: Public Law 119-21"),
+       ("p","The increase was not an agency whim. It was written into the 2025 budget law, Public Law 119-21 — the legislation widely known as HR-1 or the One Big Beautiful Bill Act — in its section on immigration fees. That law added a new Treasury General Fund component of at least $13 to the ESTA charge and provided for the operational fee to be adjusted for inflation each fiscal year. CBP implemented the rise by Federal Register notice, effective 30 September 2025, the end of the US fiscal year."),
+       ("p","The $40.62 total breaks down into three parts set by law: $17 for the travel authorisation itself, $10.62 as the cost-recovery charge for running the ESTA system — the part charged to every applicant, approved or not — and $13 for the Treasury General Fund. That structure explains the otherwise odd refused-application price: a refusal pays only the $10.62 processing element."),
+       ("h2","The inflation escalator is the real story"),
+       ("p","The September 2025 jump made the headlines; the escalator is what travellers will actually live with. The fee moved from $40 to $40.27 for fiscal year 2026, then to $40.62 from 16 October 2026 after a further inflation adjustment published in the Federal Register. In other words, there is no longer a single 'ESTA price' that stays true for years. There is a price per fiscal year, and any guide quoting a round, old figure — $21 above all — is describing a system that no longer exists."),
+       ("p","For families the arithmetic is not trivial: ESTA is charged per person, per application, so four travellers pay four fees — roughly $162 at the current rate — and a new passport means a new application at whatever the then-current fee is. Approvals are normally valid for two years or until the passport expires."),
+       ("h2","Applying at the official price"),
+       ("p","CBP's advice has not changed even as the fee has: apply at least 72 hours before travel, apply only on the official site or app, and be suspicious of any third-party charge on top of $40.62. Commercial ESTA sites remain one of the most durable markups in travel — the form they resell is the same form, the decision is made by the same CBP system, and no intermediary can speed it up or improve its odds."),
+       ("p","One more discipline point. Proposals to expand the ESTA form — including around social-media disclosure — have been reported and debated through 2025 and 2026. As of the Wire desk's check, the social-media section of the official form remained optional. We report what the live form asks, not what a proposal says it might ask, and we will log any change here with its Federal Register source when — and only when — it takes effect."),
+       ("h2","The Wire desk verdict"),
+       ("p","Budget $40.62 per person, expect the number to edge up each fiscal year, and pay it only to CBP. If you hold an ESTA approved before the rises, it remains valid on its own terms until it expires — the increases apply to new applications. For the full picture across systems — ESTA alongside ETIAS, the UK ETA and the rest — ETA Atlas keeps the comparison in one place."),
+      ]),
+ dict(slug="k-eta-exemption-extended-31-december-2027",
+      title="K-ETA exemption extended to 31 December 2027: who is exempt",
+      date="2026-11-30", date_label="30 November 2026", cats=["authorisations","arrival-forms"],
+      desc="Korea's Ministry of Justice extended the temporary K-ETA exemption for 22 countries and regions to 31 December 2027. Who is exempt, who still needs a K-ETA, and the arrival card.",
+      official="https://www.k-eta.go.kr", official_label="k-eta.go.kr — Official K-ETA site (Korea Immigration Service, Ministry of Justice)",
+      source="Korea Immigration Service / Ministry of Justice — K-ETA official notice of 23 November 2026 and k-eta.go.kr, read 4 December 2026",
+      body=[
+       ("h2","One more year — announced on 23 November 2026"),
+       ("p","South Korea's temporary K-ETA exemption will run for another year. On 23 November 2026 the Ministry of Justice announced on the official K-ETA site that the exemption period is extended from 1 January 2027 to 31 December 2027, Korea time, for the countries and regions where it currently applies. Travellers from those places can continue to visit Korea visa-free without obtaining a K-ETA first."),
+       ("p","The K-ETA — Korea Electronic Travel Authorization — is the pre-travel authorisation for visa-free visitors, introduced in 2021. The exemption is a pause button pressed on it for a defined list of countries, first applied in April 2023 to support tourism recovery, and renewed one year at a time ever since. The 2027 extension is the third such renewal, and its one-year-at-a-time pattern is itself information: nothing has been announced for 2028, and travellers planning that far ahead should re-check rather than assume."),
+       ("h2","Who is exempt until the end of 2027"),
+       ("p","The exemption covers 22 countries and regions — including Australia, Austria, Belgium, Canada, Denmark, Finland, France, Germany, Hong Kong, Italy, Japan, Macao, the Netherlands, New Zealand, Norway, Poland, Singapore, Spain, Sweden, Taiwan, the United Kingdom and the United States. The November notice does not reprint the list; it extends the exemption for 'the countries and regions currently exempt', and the list above is the current one as published through official Korean government channels. The definitive test for your own passport is the eligibility check on the official K-ETA site itself."),
+       ("p","Exemption from K-ETA is not exemption from everything. It does not change how long you may stay — that is set by your visa-free entry terms, typically 90 days for most of the listed countries — and it does not remove the arrival declaration. What it removes is the pre-travel application and its fee."),
+       ("h2","Who still needs a K-ETA"),
+       ("p","If your country allows visa-free entry to Korea but is not on the 22-country exemption list, you still need a K-ETA before boarding: ₩10,000 (about US$7), applied for only on k-eta.go.kr or the official app, normally decided within 72 hours and valid for three years. Age exemptions also exist independently of nationality — travellers aged 17 or under and 65 or over are exempt from K-ETA under the official guidance. And if your nationality needs a visa for Korea, neither K-ETA nor the exemption is your route at all."),
+       ("p","Exempt travellers may still apply for a K-ETA voluntarily if they want its benefits — the official notice says so expressly. The practical benefit Korean authorities point to is that a valid K-ETA holder is excused the separate arrival card. Most exempt travellers will not find ₩10,000 worth of convenience in that trade, but the choice is genuinely theirs, which is more than can be said for most systems on this site."),
+       ("h2","The arrival card you file instead"),
+       ("p","Travellers entering without a K-ETA file Korea's arrival declaration. Since February 2025 that can be done online through the free e-Arrival Card, filed within the three days before arrival, Korea time — the paper card remains accepted as well. Our sister site Arrival Atlas covers the e-Arrival Card's window and exemptions in full; the point for this post is simply not to confuse the two systems. K-ETA is permission, arranged (or, for now, waived) before travel. The arrival card is a declaration about this trip, filed close to departure, and free."),
+       ("h2","The Wire desk verdict"),
+       ("p","For the 22 listed countries, Korea in 2027 needs no pre-travel authorisation at all — the simplest position of any major destination the Wire desk tracks, and a deliberate tourism policy rather than an oversight. For everyone else visa-free, the K-ETA remains a ₩10,000, official-site-only application. Either way, the only address to trust is k-eta.go.kr, and the date to remember is 31 December 2027: the day this exemption, as currently announced, runs out."),
+      ]),
+ dict(slug="fake-etias-sites-spot-in-30-seconds",
+      title="Fake ETIAS sites: how to spot one in 30 seconds",
+      date="2026-11-29", date_label="29 November 2026", cats=["scam-alerts","arrival-forms"],
+      desc="ETIAS is not live, so every site selling an ETIAS today is fake by definition. A 30-second check for ETIAS — and the same test for TDAC, ESTA and ETA scams.",
+      official="https://travel-europe.europa.eu/etias_en", official_label="travel-europe.europa.eu — Official ETIAS portal (European Union)",
+      source="European Union official ETIAS portal; Thailand Immigration Bureau reporting (March 2026) via Arrival Atlas; GOV.UK and CBP scam guidance, read 4 December 2026",
+      body=[
+       ("h2","The easiest scam check in travel"),
+       ("p","Here is the whole test, and it takes less than 30 seconds: ETIAS is not in operation. There is no application, no form and no fee being collected by the European Union today. Therefore every website, app, advert or agent offering to sell you an ETIAS — at any price, in any language, with any promise — is not the EU. You do not need to inspect its design, read its reviews or check its small print. The product does not exist yet, so nobody can legitimately sell it."),
+       ("p","That single fact makes fake ETIAS sites the purest scam in the authorisation market. Fake ESTA and ETA sites at least imitate a real transaction. A fake ETIAS site sells a receipt for a future system — often dressed up as 'pre-registration', 'early application' or a 'queue place', none of which exist in the EU's plans. When ETIAS does launch, applications will be taken only through the EU's official portal and app under the europa.eu domain."),
+       ("h2","The 30-second routine, for any system"),
+       ("p","First, look at the address bar — not the logo, not the colours, the address. Official systems live on government domains: europa.eu for ETIAS, GOV.UK for the UK ETA, a .dhs.gov address for ESTA, k-eta.go.kr for Korea. Scam sites imitate the name, not the domain: expect extra words like 'official', 'apply', 'online' or a country name padded around the real system's name, on a commercial suffix."),
+       ("p","Second, check the price against the official one. ETIAS will be €20. The UK ETA is £20. ESTA is $40.62. K-ETA is ₩10,000. A total above the official figure means a middleman has inserted itself; a total collected for a system that is not live means something worse. Third, read the promise. Governments do not offer express processing, guaranteed approval or countdown-timer discounts. Urgency is a sales technique, and official systems have nothing to sell you beyond the authorisation itself."),
+       ("h2","This is not a small problem — Thailand measured it"),
+       ("p","If the scale of look-alike sites seems exaggerated, consider the one hard measurement in this field. In March 2026, Thailand's Immigration Bureau reported that at least 10% of foreign arrivals had registered through fraudulent websites for the TDAC — the Thailand Digital Arrival Card, a form that is completely free on the official portal. One in ten arrivals, for a free form, in a single country. That is the market fake ETIAS sites are preparing for: millions of travellers who will need a €20 authorisation, searching for it under time pressure, in a results page full of adverts."),
+       ("p","The TDAC lesson generalises. Every system the Wire desk covers has the same shape — a modest official fee or a free form, a single official address, and a crowd of commercial copies ranked by advertising spend rather than legitimacy. Search engines do not sort this for you. The address bar does."),
+       ("h2","If you have already paid"),
+       ("p","Act on the assumption that the seller has your personal data and your card details, because it does. If you paid for an 'ETIAS', there is no application to check the status of — nothing was filed, because nothing can be filed. Contact your card issuer about the charge, and treat any follow-up emails from the site asking for 'additional documents' as the second stage of the same fraud. If you paid an inflated price for a real system like ESTA or the UK ETA, check your status only on the official site; a middleman's submission may or may not exist, and only the government's record decides whether you board."),
+       ("p","Then re-apply — or, for ETIAS, simply wait — through the official channel linked below. And note the pattern for next time: the travellers Thailand counted were not careless people. They were ordinary people who searched, clicked an advert and trusted a professional-looking page. Professional-looking is the product these sites actually manufacture."),
+       ("h2","The Wire desk rule"),
+       ("p","Never start an authorisation from a search advert. Start from a bookmark, a government homepage, or a guide — like ETA Atlas's official-links pages or Arrival Atlas's scam checker — that publishes the one official address and the official price side by side. Thirty seconds in the address bar is the cheapest insurance in travel. For ETIAS specifically, the insurance is even simpler until launch day: if it asks for money, it is fake."),
+      ]),
+]
+
+def esc(s): return H.escape(s, quote=True)
+
+def head(title, desc, path, extra=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{BASE}{path}">
+<meta property="og:site_name" content="Travel Rules Wire">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{BASE}{path}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="{ACCENT}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+{extra}</head>
+"""
+
+def header(current=""):
+    links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u==current else ""}>{t}</a>' for u,t in NAV)
+    return f"""<body>
+<header class="site-header"><div class="wrap header-in">
+<a class="logo" href="/"><span class="logo-mark">W</span>Travel Rules Wire</a>
+<nav class="main-nav" aria-label="Main">{links}</nav>
+</div></header>
+"""
+
+def footer():
+    return """<footer class="site-footer"><div class="wrap">
+<p><strong>Travel Rules Wire</strong> — the Wire desk. An independent blog, not a government website. We never file applications and never charge for anything: every post ends with the one official government link.</p>
+<p class="foot-links"><a href="/">Home</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
+<p class="foot-note">Facts checked on 4 December 2026 against official sources. Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
+</div></footer>
+</body></html>
+"""
+
+def blog_schema():
+    data={"@context":"https://schema.org","@type":"Blog","name":"Travel Rules Wire","description":"The dated change-log for travel authorisations (ETIAS, UK ETA, ESTA, eTAs) and digital arrival forms — every fee rise, delay and launch, dated and sourced.","url":BASE+"/"}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def article_schema(p):
+    data={"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"dateModified":p["date"],"mainEntityOfPage":BASE+f'/posts/{p["slug"]}/',"author":{"@type":"Organization","name":"Travel Rules Wire — the Wire desk"},"publisher":{"@type":"Organization","name":"Travel Rules Wire"}}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def cat_links(p):
+    return " · ".join(f'<a href="/category/{c}/">{CATEGORIES[c]}</a>' for c in p["cats"])
+
+def post_card(p):
+    return (f'<article class="post-card"><p class="post-meta">{p["date_label"]} · {cat_links(p)}</p>'
+            f'<h3><a href="/posts/{p["slug"]}/">{esc(p["title"])}</a></h3><p>{esc(p["desc"])}</p>'
+            f'<p><a href="/posts/{p["slug"]}/">Read the Wire post →</a></p></article>')
+
+def body_html(p):
+    out=[]
+    for kind, text in p["body"]:
+        if kind=="h2": out.append(f"<h2>{esc(text)}</h2>")
+        else:
+            # allow sister-site links in two known sentences via simple markers already plain text; add links after
+            t=esc(text)
+            t=t.replace("ETA Atlas runs a free checker covering ETIAS, EES, the UK ETA, ESTA and more — see the link in the box below.", '<a href="https://eta-atlas.pages.dev">ETA Atlas</a> runs a free checker covering ETIAS, EES, the UK ETA, ESTA and more.')
+            t=t.replace("Arrival Atlas covers the other half of the paperwork.", '<a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> covers the other half of the paperwork.')
+            t=t.replace("ETA Atlas tracks every major authorisation system in one checker.", '<a href="https://eta-atlas.pages.dev">ETA Atlas</a> tracks every major authorisation system in one checker.')
+            t=t.replace("ETA Atlas runs the cross-system check", '<a href="https://eta-atlas.pages.dev">ETA Atlas</a> runs the cross-system check')
+            t=t.replace("ETA Atlas keeps the comparison in one place.", '<a href="https://eta-atlas.pages.dev">ETA Atlas</a> keeps the comparison in one place.')
+            t=t.replace("Arrival Atlas covers the e-Arrival Card&#x27;s window and exemptions in full", '<a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> covers the e-Arrival Card\'s window and exemptions in full')
+            t=t.replace("ETA Atlas&#x27;s official-links pages or Arrival Atlas&#x27;s scam checker", '<a href="https://eta-atlas.pages.dev">ETA Atlas</a>\'s official-links pages or <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a>\'s scam checker')
+            out.append(f"<p>{t}</p>")
+    return "\n".join(out)
+
+def page_home():
+    cards="".join(post_card(p) for p in POSTS)
+    title="Travel Rules Wire — ETIAS, UK ETA, ESTA & Arrival Form Changes, Dated and Sourced"
+    desc="The dated change-log for travel authorisations and digital arrival forms: ETIAS delays, the €20 fee law, UK ETA at £20, ESTA at $40.62, K-ETA to 2027 — every post sourced to the official site."
+    strip="""<div class="glance wrap"><div class="glance-item"><strong>ETIAS</strong><span>Not live · No start date · €20</span></div><div class="glance-item"><strong>EES</strong><span>Fully live 10 Apr 2026 · Free</span></div><div class="glance-item"><strong>UK ETA</strong><span>Live · £20 · Enforced 25 Feb 2026</span></div><div class="glance-item"><strong>ESTA</strong><span>Live · $40.62</span></div><div class="glance-item"><strong>K-ETA</strong><span>22 countries exempt to 31 Dec 2027</span></div><div class="glance-item"><strong>TDAC</strong><span>Free · ≥10% used fake sites (Mar 2026)</span></div></div>"""
+    body=f"""{header("/")}
+<main>
+<section class="hero"><div class="wrap">
+<p class="hero-kicker">THE WIRE DESK · DATED · SOURCED · OFFICIAL LINKS ONLY</p>
+<h1>Travel rules change. <span class="hl">We log every change.</span></h1>
+<p class="lede">Travel Rules Wire is the dated change-log for travel authorisations — ETIAS, UK ETA, ESTA, K-ETA — and digital arrival forms. Every fee rise, delay and launch, checked against the official government source and stamped with the date we checked it. No rumours, no look-alike links.</p>
+<label class="search-label">Search the Wire <input type="search" id="wire-search" placeholder="Try: ETIAS fee, UK ETA, ESTA, scam…" autocomplete="off"></label>
+<div id="search-results" aria-live="polite"></div>
+</div>{strip}</section>
+<section class="wrap"><h2>Latest from the Wire desk</h2><div class="post-grid">{cards}</div></section>
+<section class="wrap"><h2>Check your actual trip</h2><p>Reading about a system is step one. Step two is checking your own passport and dates: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> checks authorisations (ETIAS, ESTA, UK ETA, K-ETA and more), and <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> checks digital arrival forms and their filing windows. Both are free, and both link only to official government sites.</p></section>
+</main>
+{footer()}"""
+    extra=blog_schema()+'<script src="/assets/js/search.js" defer></script>\n'
+    return head(title,desc,"/",extra)+body
+
+def page_post(p):
+    others="".join(post_card(o) for o in POSTS if o["slug"]!=p["slug"]) 
+    title=p["title"]+" | Travel Rules Wire"
+    body=f"""{header()}
+<main><article class="wrap post">
+<p class="crumb"><a href="/">Home</a> / {cat_links(p)}</p>
+<h1>{esc(p["title"])}</h1>
+<p class="post-meta">By the Wire desk · {p["date_label"]} · {CHECKED_LINE}</p>
+{body_html(p)}
+<div class="source-box"><h2>Official source — the only link you need</h2><p><a href="{p["official"]}" target="_blank" rel="noopener">{esc(p["official_label"])}</a></p><p class="src">Source: {esc(p["source"])}. {CHECKED_LINE}. Confirm on the official site before you travel — rules change.</p></div>
+<p>More checks: <a href="https://eta-atlas.pages.dev">ETA Atlas — authorisation checker</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas — arrival form checker</a></p>
+</article>
+<section class="wrap"><h2>More from the Wire</h2><div class="post-grid">{others}</div></section>
+</main>
+{footer()}"""
+    return head(title,p["desc"],f'/posts/{p["slug"]}/',article_schema(p))+body
+
+def page_category(slug):
+    name=CATEGORIES[slug]
+    posts=[p for p in POSTS if slug in p["cats"]]
+    cards="".join(post_card(p) for p in posts) or "<p>No posts filed here yet.</p>"
+    title=f"{name} — Travel Rules Wire"
+    desc=f"Every Travel Rules Wire post in {name}: dated, sourced, and ending with the official government link only."
+    body=f"""{header(f'/category/{slug}/')}
+<main><section class="wrap page-head"><h1>{name}</h1><p class="lede">{esc(desc)}</p></section>
+<section class="wrap"><div class="post-grid">{cards}</div></section></main>
+{footer()}"""
+    return head(title,desc,f'/category/{slug}/',blog_schema())+body
+
+def page_about():
+    title="About — Travel Rules Wire"
+    desc="Travel Rules Wire is the Wire desk's dated, sourced change-log for travel authorisations and digital arrival forms. Independent, not a government site."
+    body=f"""{header("/about/")}
+<main><section class="wrap page-head"><h1>About the Wire</h1></section>
+<section class="wrap"><p>Travel authorisations and arrival forms are the fastest-moving paperwork in travel — and the least honestly covered. Fees rise in delegated regulations nobody reads, start dates slip off official portals without announcement, and look-alike websites charge travellers for forms that are free. Travel Rules Wire exists to keep a public, dated record of those changes.</p><h2>How the Wire desk works</h2><ul class="notes"><li>Every fact is checked against an official or primary source, named in the post's source box.</li><li>Every post carries a checked-on date. When a rule changes, we update the post and say what changed.</li><li>Every post ends with the official government link only — never a commercial or look-alike site.</li><li>Unverifiable details are omitted, not guessed.</li></ul><h2>What we are not</h2><ul class="notes"><li>Not a government website, and not connected to any government.</li><li>Not an application service. We never file anything, hold documents or take payments.</li><li>Not immigration advice. For personal cases, use the official site or a licensed adviser.</li></ul><p>Travel Rules Wire sits alongside <a href="https://eta-atlas.pages.dev">ETA Atlas</a> (authorisation checkers) and <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> (arrival-form checkers) in the same fleet of free guides.</p></section></main>
+{footer()}"""
+    return head(title,desc,"/about/")+body
+
+def page_privacy():
+    title="Privacy — Travel Rules Wire"
+    desc="Travel Rules Wire collects no personal data: no accounts, no applications, search runs in your browser over a static index."
+    body=f"""{header("/privacy/")}
+<main><section class="wrap page-head"><h1>Privacy</h1></section>
+<section class="wrap"><p>Travel Rules Wire has no accounts, no application forms and no newsletters. The search box on the home page runs entirely in your browser over a static post index — what you type is never stored or sent anywhere.</p><p>We never ask for passport details, travel documents or payment information. When you follow a link to an official government site, that site's own privacy policy applies.</p></section></main>
+{footer()}"""
+    return head(title,desc,"/privacy/")+body
+
+def page_404():
+    title="Page not found — Travel Rules Wire"
+    desc="That page does not exist. Start from the Travel Rules Wire home page."
+    body=f"""{header()}
+<main><section class="wrap page-head"><h1>That dispatch does not exist</h1><p class="lede">Start again from the <a href="/">Wire home page</a>, or browse <a href="/category/authorisations/">Authorisations</a>, <a href="/category/arrival-forms/">Arrival Forms</a> and <a href="/category/scam-alerts/">Scam Alerts</a>.</p></section></main>
+{footer()}"""
+    return head(title,desc,"/404.html")+body
+
+CSS = """/* Travel Rules Wire — hard deep teal-green #00695C on pure white. System fonts only. */
+:root{--accent:#00695C;--ink:#111;--muted:#555;--line:#e2e2e2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
+h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-spacing:-.02em}h2{font-size:1.4rem;margin:1.5em 0 .5em;font-weight:800}h3{font-size:1.08rem;margin:.4em 0}
+.lede{font-size:1.12rem;max-width:800px}.muted,.src{color:var(--muted);font-size:.9rem}.crumb{color:var(--muted);font-size:.92rem}.notes li{margin:.35em 0}
+.site-header{border-bottom:3px solid var(--accent);background:#fff;position:sticky;top:0;z-index:20}.header-in{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.22rem;text-decoration:none}.logo-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:var(--accent);color:#fff;border-radius:7px;font-weight:800}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.main-nav a{text-decoration:none;padding:7px 11px;border-radius:7px;font-weight:600;font-size:.95rem}.main-nav a:hover{background:#E0F2F1}.main-nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.hero{background:var(--ink);color:#fff;padding:48px 0 0}.hero h1{color:#fff;font-size:2.6rem}.hero .hl{background:var(--accent);color:#fff;padding:0 8px;border-radius:4px}.hero .lede{color:#eee}.hero-kicker{font-weight:700;letter-spacing:.08em;font-size:.82rem;color:#80CBC4}
+.search-label{display:block;font-weight:700;margin:22px 0 6px;max-width:640px}.search-label input{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;border:2px solid #fff;border-radius:8px;background:#fff;color:var(--ink)}
+#search-results{max-width:640px;padding-bottom:26px}#search-results a{color:#fff;display:block;padding:8px 0}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;color:var(--ink);border-top:4px solid var(--accent)}
+.glance-item{padding:14px 16px;border:1px solid var(--line)}.glance-item strong{display:block;color:var(--accent);font-size:1.02rem}.glance-item span{font-size:.9rem;color:var(--muted)}
+.page-head{padding-top:32px}.post-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 30px}
+.post-card{border:2px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:16px 18px}.post-card h3 a{text-decoration:none}.post-meta{color:var(--muted);font-size:.88rem;font-weight:600}
+.post{max-width:760px}.source-box{border:3px solid var(--accent);border-radius:10px;padding:6px 20px 16px;margin:28px 0;background:#fff}.source-box h2{margin-top:.7em}
+.site-footer{border-top:3px solid var(--accent);margin-top:44px;padding:24px 0 34px}.foot-links{margin:.8em 0}.foot-note{color:var(--muted);font-size:.9rem}
+@media(max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.post-grid{grid-template-columns:1fr}.glance{grid-template-columns:1fr 1fr}.main-nav{margin-left:0}}
+"""
+
+JS = """(function(){var i=document.getElementById('wire-search'),r=document.getElementById('search-results');if(!i)return;var data=[];fetch('/search-index.json').then(function(x){return x.json()}).then(function(j){data=j});i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.innerHTML='';return}var hits=data.filter(function(p){return (p.title+' '+p.desc+' '+p.text).toLowerCase().indexOf(q)>-1}).slice(0,6);r.innerHTML=hits.length?hits.map(function(p){return '<a href="'+p.url+'"><strong>'+p.title+'</strong><br><span>'+p.date_label+'</span></a>'}).join(''):'<p>No Wire post matches that yet.</p>'});})();
+"""
+
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#00695C"/><text x="32" y="44" font-family="system-ui,sans-serif" font-size="36" font-weight="800" fill="#ffffff" text-anchor="middle">W</text></svg>\n'
+
+def write(path, content):
+    full=os.path.join(ROOT,path); os.makedirs(os.path.dirname(full),exist_ok=True)
+    open(full,"w",encoding="utf-8").write(content); return path
+
+def main():
+    urls=[]
+    def emit(path,content,url): write(path,content); urls.append(url)
+    emit("index.html",page_home(),"/")
+    for p in POSTS: emit(f'posts/{p["slug"]}/index.html',page_post(p),f'/posts/{p["slug"]}/')
+    for slug in CATEGORIES: emit(f'category/{slug}/index.html',page_category(slug),f'/category/{slug}/')
+    emit("about/index.html",page_about(),"/about/")
+    emit("privacy/index.html",page_privacy(),"/privacy/")
+    write("404.html",page_404())
+    write("assets/css/style.css",CSS)
+    write("assets/js/search.js",JS)
+    write("favicon.svg",FAVICON)
+    idx=[{"title":p["title"],"desc":p["desc"],"url":f'/posts/{p["slug"]}/',"date_label":p["date_label"],"text":" ".join(t for _,t in p["body"])} for p in POSTS]
+    write("search-index.json",json.dumps(idx,ensure_ascii=False,indent=1))
+    items="".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-04</lastmod></url>\n' for u in urls)
+    write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+items+"</urlset>\n")
+    write("robots.txt",f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    write("_headers","/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
+    write(INDEXNOW_KEY+".txt",INDEXNOW_KEY)
+    print(f"Built {len(urls)} pages + 404, {len(POSTS)} posts")
+
+if __name__=="__main__": main()
