@@ -367,6 +367,7 @@ def header(current=""):
 <a class="logo" href="/"><span class="logo-mark">W</span>Travel Rules Wire</a>
 <nav class="main-nav" aria-label="Main">{links}</nav>
 </div></header>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
 RELATED_SITES = [
@@ -470,11 +471,12 @@ def directory_section():
 
 
 def footer():
-    return related_sites() + """<footer class="site-footer"><div class="wrap">
+    return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + """<footer class="site-footer"><div class="wrap">
 <p><strong>Travel Rules Wire</strong> — the Wire desk. An independent blog, not a government website. We never file applications and never charge for anything: every post ends with the one official government link.</p>
-<p class="foot-links"><a href="/">Home</a> · <a href="/status-board/">Status Board</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+<p class="foot-links"><a href="/">Home</a> · <a href="/status-board/">Status Board</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/a9bf57cb10d0f22a84abfb54031fea22" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 <p class="foot-note">Facts checked on 5 December 2026 against official sources (status-board rows carry their own last-checked dates). Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
 </div></footer>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>
 """
 
@@ -577,7 +579,7 @@ def page_privacy():
     desc="Travel Rules Wire collects no personal data: no accounts, no applications, search runs in your browser over a static index."
     body=f"""{header("/privacy/")}
 <main><section class="wrap page-head"><h1>Privacy</h1></section>
-<section class="wrap"><p>Travel Rules Wire has no accounts, no application forms and no newsletters. The search box on the home page runs entirely in your browser over a static post index — what you type is never stored or sent anywhere.</p><p>We never ask for passport details, travel documents or payment information. When you follow a link to an official government site, that site's own privacy policy applies.</p></section></main>
+<section class="wrap"><p>Travel Rules Wire has no accounts, no application forms and no newsletters. The search box on the home page runs entirely in your browser over a static post index — what you type is never stored or sent anywhere.</p><p>We never ask for passport details, travel documents or payment information. When you follow a link to an official government site, that site's own privacy policy applies.</p><p>This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p></section></main>
 {footer()}"""
     return head(title,desc,"/privacy/")+body
 
@@ -618,6 +620,11 @@ h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-s
 .site-footer{border-top:3px solid var(--accent);margin-top:44px;padding:24px 0 34px}.foot-links{margin:.8em 0}.foot-note{color:var(--muted);font-size:.9rem}
 .table-scroll{overflow-x:auto;margin:18px 0}table.status-table{border-collapse:collapse;width:100%;min-width:760px;font-size:.95rem}table.status-table th,table.status-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}table.status-table thead th{background:var(--accent);color:#fff}table.status-table tbody th{border-top:3px solid var(--accent);font-weight:700}.faq-item{border:2px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:4px 18px 10px;margin:14px 0}.faq-item h3{margin-top:.7em}
 @media(max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.post-grid{grid-template-columns:1fr}.glance{grid-template-columns:1fr 1fr}.main-nav{margin-left:0}}
+
+.ad-slot{margin:22px auto;text-align:center}
+.ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
+.ad-slot.filled .ad-label{display:block}
+@media (max-width:760px){.ad-slot.leader-slot{display:none}}
 """
 
 JS = """(function(){var i=document.getElementById('wire-search'),r=document.getElementById('search-results');if(!i)return;var data=[];fetch('/search-index.json').then(function(x){return x.json()}).then(function(j){data=j});i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.innerHTML='';return}var hits=data.filter(function(p){return (p.title+' '+p.desc+' '+p.text).toLowerCase().indexOf(q)>-1}).slice(0,6);r.innerHTML=hits.length?hits.map(function(p){return '<a href="'+p.url+'"><strong>'+p.title+'</strong><br><span>'+p.date_label+'</span></a>'}).join(''):'<p>No Wire post matches that yet.</p>'});})();

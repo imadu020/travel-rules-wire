@@ -27,3 +27,8 @@ h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-s
 .site-footer{border-top:3px solid var(--accent);margin-top:44px;padding:24px 0 34px}.foot-links{margin:.8em 0}.foot-note{color:var(--muted);font-size:.9rem}
 .table-scroll{overflow-x:auto;margin:18px 0}table.status-table{border-collapse:collapse;width:100%;min-width:760px;font-size:.95rem}table.status-table th,table.status-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}table.status-table thead th{background:var(--accent);color:#fff}table.status-table tbody th{border-top:3px solid var(--accent);font-weight:700}.faq-item{border:2px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:4px 18px 10px;margin:14px 0}.faq-item h3{margin-top:.7em}
 @media(max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.post-grid{grid-template-columns:1fr}.glance{grid-template-columns:1fr 1fr}.main-nav{margin-left:0}}
+
+.ad-slot{margin:22px auto;text-align:center}
+.ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
+.ad-slot.filled .ad-label{display:block}
+@media (max-width:760px){.ad-slot.leader-slot{display:none}}
