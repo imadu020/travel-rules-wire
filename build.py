@@ -367,8 +367,24 @@ def header(current=""):
 </div></header>
 """
 
+RELATED_SITES = [
+    ("ETA Atlas", "https://eta-atlas.pages.dev", "Every electronic travel authorisation (ETIAS, ETA, ESTA) checked for your trip"),
+    ("Arrival Atlas", "https://arrival-atlas.pages.dev", "Digital arrival forms for every country, with your personal filing window"),
+    ("Work-Abroad Finder", "https://work-abroad-finder.pages.dev", "Official work-abroad schemes matched to your passport and age"),
+]
+
+def related_sites():
+    cards = "".join(
+        f'<a class="related-card" href="{u}"><span class="related-name">{n}</span>'
+        f'<span class="related-desc">{d}</span></a>' for n, u, d in RELATED_SITES)
+    return f"""<section class="related-sites"><div class="wrap">
+<h2>Related sites</h2>
+<div class="related-grid">{cards}</div>
+</div></section>
+"""
+
 def footer():
-    return """<footer class="site-footer"><div class="wrap">
+    return related_sites() + """<footer class="site-footer"><div class="wrap">
 <p><strong>Travel Rules Wire</strong> — the Wire desk. An independent blog, not a government website. We never file applications and never charge for anything: every post ends with the one official government link.</p>
 <p class="foot-links"><a href="/">Home</a> · <a href="/status-board/">Status Board</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
 <p class="foot-note">Facts checked on 5 December 2026 against official sources (status-board rows carry their own last-checked dates). Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
@@ -503,6 +519,7 @@ h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-s
 .page-head{padding-top:32px}.post-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 30px}
 .post-card{border:2px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:16px 18px}.post-card h3 a{text-decoration:none}.post-meta{color:var(--muted);font-size:.88rem;font-weight:600}
 .post{max-width:760px}.source-box{border:3px solid var(--accent);border-radius:10px;padding:6px 20px 16px;margin:28px 0;background:#fff}.source-box h2{margin-top:.7em}
+.related-sites{margin-top:44px}.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:14px 0 4px}.related-card{display:flex;flex-direction:column;gap:5px;border:2px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:15px 17px;text-decoration:none;background:#fff}.related-card:hover{border-color:var(--accent)}.related-name{font-weight:800;font-size:1.05rem;color:var(--accent)}.related-desc{color:#333;font-size:.92rem}
 .site-footer{border-top:3px solid var(--accent);margin-top:44px;padding:24px 0 34px}.foot-links{margin:.8em 0}.foot-note{color:var(--muted);font-size:.9rem}
 .table-scroll{overflow-x:auto;margin:18px 0}table.status-table{border-collapse:collapse;width:100%;min-width:760px;font-size:.95rem}table.status-table th,table.status-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}table.status-table thead th{background:var(--accent);color:#fff}table.status-table tbody th{border-top:3px solid var(--accent);font-weight:700}.faq-item{border:2px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:4px 18px 10px;margin:14px 0}.faq-item h3{margin-top:.7em}
 @media(max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.post-grid{grid-template-columns:1fr}.glance{grid-template-columns:1fr 1fr}.main-nav{margin-left:0}}
