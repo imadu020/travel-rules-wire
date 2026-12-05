@@ -7,12 +7,12 @@ import json, os, html as H
 
 BASE = "https://travel-rules-wire.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "4 December 2026"
-CHECKED_LINE = "Checked on 4 Dec 2026"
+CHECKED = "5 December 2026"
+CHECKED_LINE = "Checked on 5 Dec 2026"
 INDEXNOW_KEY = "b6ef091f4edcc6deeea36c14e9e69e4a"
 ACCENT = "#00695C"
 
-NAV = [("/", "Home"), ("/category/authorisations/", "Authorisations"),
+NAV = [("/", "Home"), ("/status-board/", "Status Board"), ("/category/authorisations/", "Authorisations"),
        ("/category/arrival-forms/", "Arrival Forms"), ("/category/scam-alerts/", "Scam Alerts"),
        ("/about/", "About")]
 
@@ -25,6 +25,84 @@ CATEGORIES = {
 def P(*paras): return list(paras)
 
 POSTS = [
+
+ dict(slug="nzeta-ivl-total-cost-maths",
+      title="NZeTA + IVL: why the real total is NZ$117 or NZ$123",
+      date="2026-12-05", date_label="5 December 2026", cats=["authorisations"],
+      desc="The NZeTA costs NZ$17 in the app or NZ$23 online — but most visitors also pay the NZ$100 IVL in the same transaction. The total cost maths, sourced to Immigration New Zealand.",
+      official="https://nzeta.immigration.govt.nz/", official_label="Immigration New Zealand — official NZeTA request site (nzeta.immigration.govt.nz)",
+      source="Immigration New Zealand — official NZeTA page, read 5 December 2026",
+      body=[
+       ("h2","The headline price is not the total"),
+       ("p","Ask a search engine what an NZeTA costs and you will usually be told NZ$17. That figure is real, but it is only half the transaction. NZ$17 is the request fee for the New Zealand Electronic Travel Authority when you apply through the official app — NZ$23 if you apply on the Immigration New Zealand website instead. In the same payment, most visitors are also charged the International Visitor Conservation and Tourism Levy, the IVL, at NZ$100 per person. The total that actually leaves your card is therefore NZ$117 by app or NZ$123 online, per traveller."),
+       ("p","Nothing about this is hidden. Immigration New Zealand's own NZeTA page lists the two charges side by side: NZD $23 for an NZeTA requested on the web, or NZD $17 through the mobile app, and NZD $100 for the IVL, paid at the same time as the NZeTA. The confusion is created downstream, by guides that quote the smaller number because it is the one attached to the authorisation's name."),
+       ("h2","Two different charges doing two different jobs"),
+       ("p","The NZeTA fee pays for the authorisation itself: the pre-travel check that lets Immigration New Zealand assess a visa-waiver visitor before boarding. The IVL is not an application fee at all. It is a levy, collected by Immigration New Zealand on behalf of the Crown, that helps pay for tourism infrastructure and conservation in the places visitors come to see. Because the two charges travel together in one payment, travellers routinely mistake the NZ$100 for an inflated application fee — or, worse, assume a site charging NZ$117 must be a scam when it is in fact the official total, while a site quoting NZ$17 is simply not telling them the whole story."),
+       ("h2","Why the levy is NZ$100"),
+       ("p","The IVL has not always been this size. It was introduced in 2019 at NZ$35, and on 1 October 2024 it rose to NZ$100 — close to a tripling, and the single biggest change in the cost of visiting New Zealand on a waiver passport in years. Guides written before October 2024 still quote the old levy, which is why the totals in older articles no longer add up. The Wire desk rule applies here as everywhere: a price without a checked-on date is a price nobody has stood behind recently. Ours were read on Immigration New Zealand's official page on 5 December 2026."),
+       ("h2","Who pays — and who does not"),
+       ("p","If you hold a passport from a visa-waiver country and request an NZeTA, expect to pay both charges. The main exemptions sit at the edges: New Zealand and Australian citizens do not need an NZeTA at all, and Immigration New Zealand publishes a list of travellers — including many Pacific Island passport holders — who are not charged the IVL. If your passport is not visa-waiver, your route is a visitor visa instead, and the IVL is charged alongside most visitor visas too, so the levy follows you down either path. The definitive test for your own passport is the eligibility check on the official site, not any guide — including this one."),
+       ("h2","The expensive mistake: applying twice"),
+       ("p","Here is the part of the maths that actually bites. The IVL is charged each time a traveller requests a new NZeTA, and it is not refunded — including when a request is declined. A careless first attempt, with a mistyped passport number or the wrong date of birth, does not just cost you time: fixing it with a fresh request costs another NZ$100 levy on top of another request fee. Before you press pay, read the passport number back digit by digit. It is the most expensive proofreading in travel paperwork."),
+       ("h2","Validity softens the maths"),
+       ("p","The fair counterweight is how long the purchase lasts. An NZeTA is valid for two years and covers multiple visits, with stays of up to three months at a time — six months for United Kingdom passport holders. The IVL is charged per request, not per trip, so a second holiday inside the same two-year window costs nothing more in authorisation fees. Spread over two or three trips, the NZ$117 or NZ$123 total looks very different from the same money spent on a single weekend."),
+       ("h2","Timing: allow 72 hours"),
+       ("p","Immigration New Zealand asks travellers to allow 72 hours for an NZeTA request to be processed. Many are decided much faster, but the official advice exists because some are not. Request it when you book, not at the airport: an unapproved NZeTA is a boarding problem, and no airline check-in desk can override it."),
+       ("h2","The separate, free declaration"),
+       ("p","One more form shares this journey and is often confused with the NZeTA: the New Zealand Traveller Declaration. It is a customs and biosecurity declaration, it is free, and it can be submitted from 24 hours before you start your trip, through travellerdeclaration.govt.nz or its app. It is not an authorisation and it does not replace the NZeTA. Any website charging you to file the declaration is not the government — the declaration costs nothing, ever."),
+       ("h2","Applying at the official price"),
+       ("p","There are exactly two official channels: the NZeTA app and the request form on Immigration New Zealand's site. Immigration New Zealand warns that third-party websites charge more and are not all legitimate. The arithmetic gives you the test: NZ$117 in the app or NZ$123 online is the complete official total for a standard visa-waiver visitor. Anything above that is somebody else's margin; anything quoting NZ$17 as the total is leaving the levy out."),
+       ("h2","The Wire desk verdict"),
+       ("p","Budget NZ$117 or NZ$123 per person, apply once and carefully, and let the two-year validity do the rest. New Zealand is the clearest example in this field of a system whose true cost is the sum of two official numbers, not the one in the headline — and for the full picture across systems, ETA Atlas keeps the comparison in one place."),
+      ]),
+ dict(slug="canada-eta-ca7-only-official-price",
+      title="Canada eTA: CA$7 is the only official price",
+      date="2026-12-05", date_label="5 December 2026", cats=["authorisations"],
+      desc="Canada's eTA costs CAN$7 on the official Government of Canada site — and only there. Who needs one, the five-year validity, and the copycat sites charging many times more.",
+      official="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html", official_label="Canada.ca — Electronic travel authorization (eTA), Government of Canada",
+      source="Government of Canada — official eTA page (canada.ca), read 5 December 2026",
+      body=[
+       ("h2","One price, stated in the government's own words"),
+       ("p","Some official pages bury their fee three clicks deep. Canada's does the opposite. The first lines of the Government of Canada's eTA page — the page the Wire desk re-read on 5 December 2026 — say this: this is the Government of Canada's official web page to apply for an electronic travel authorization to travel to, or transit through, Canada, and it only costs CAN$7. The emphasis is the government's own, and it is aimed squarely at the copycat industry this post is about. CA$7 is the whole official price. There is no processing fee, no service charge and no faster lane."),
+       ("h2","What the eTA is"),
+       ("p","The electronic travel authorization is an entry requirement for visa-exempt foreign nationals flying to, or transiting through, a Canadian airport. It is linked electronically to the passport you apply with — there is no sticker, no stamp and no document to print — and it is checked by your airline before boarding. It is not a visa, and it does not guarantee entry: a border services officer still makes the admission decision on arrival, as with every system the Wire desk covers."),
+       ("h2","Who needs one — and who does not"),
+       ("p","If your nationality is visa-exempt for Canada and you are arriving by air, you need an eTA before you fly. The exceptions matter as much as the rule. Citizens of the United States are exempt. Lawful permanent residents of the United States have also been exempt since 26 April 2022. Travellers who already hold a valid Canadian visa do not need an eTA on top of it. And the sharpest edge case mirrors the British one: Canadian citizens, including dual citizens, cannot use an eTA at all — they must travel on a valid Canadian passport. The eTA is an air-travel requirement; it is the flight, not the land border, that triggers it."),
+       ("h2","Validity: five years for seven dollars"),
+       ("p","Measured against its peers, the Canadian eTA is the best value in this field by a wide margin. An approved eTA is valid for up to five years, or until the passport it is linked to expires, whichever comes first, and it covers as many trips as you make in that window. The UK charges £20 for two years; the United States charges $40.62 for two years. Canada charges CA$7 for five. The catch is the same one found everywhere in this field: the authorisation dies with the passport. Renew your passport and the eTA linked to the old one is gone — a new application, and another CA$7, is required."),
+       ("h2","How applying works"),
+       ("p","The official application asks for a valid passport, an email address and a credit or debit card to pay the CA$7 fee, which is non-refundable. One person is covered per form — a parent travelling with two children files three applications and pays three fees, a detail families routinely miss. Most applicants receive their approval by email within minutes. Some do not: Immigration, Refugees and Citizenship Canada warns that some requests take several days, particularly when supporting documents are requested. The official advice follows from that — apply before you book your flight, not after, so a slow decision cannot strand a paid-for ticket."),
+       ("h2","The copycat problem"),
+       ("p","A CA$7 government fee is an irresistible base for a markup. Commercial sites imitate the look of a government service, run the traveller through the same questions, and charge many times the official price for forwarding an application the traveller could have filed directly in minutes. Canada's response is the bluntest of any government the Wire desk tracks: only apply for an eTA on the official Government of Canada website, and check that the address is canada.ca. If the total on the payment screen is more than CA$7, you are not paying the Canadian government, whatever the page design suggests."),
+       ("h2","What has not changed"),
+       ("p","In a field where fees keep moving — ESTA has risen twice in just over a year, the UK ETA has doubled since launch, ETIAS rewrote its price in law before it even opened — the Canadian eTA is the still point. The fee the official page stated when this system matured is the fee it states today: CAN$7. That stability is worth naming, because it makes the scam test absolute. There is no year in which a larger official charge was correct, no tier, no surcharge. Seven Canadian dollars, on canada.ca, is the entire transaction."),
+       ("h2","The Wire desk verdict"),
+       ("p","If you are visa-exempt and flying to Canada, the eTA is the cheapest, longest-lasting authorisation in this comparison — and the easiest to overpay for, precisely because the real price is so low that a marked-up total still looks plausible. Apply on the official page linked below, apply before you book, and treat every other price as a toll charged by a middleman. For how the eTA sits alongside ESTA, the UK ETA and the rest, ETA Atlas keeps the comparison in one place."),
+      ]),
+ dict(slug="eta-il-25-shekels-mandatory-january-2025",
+      title="ETA-IL: Israel's 25-shekel authorisation, mandatory since January 2025",
+      date="2026-12-05", date_label="5 December 2026", cats=["authorisations"],
+      desc="Since 1 January 2025, visa-exempt visitors to Israel need an ETA-IL before boarding: 25 shekels on the official PIBA portal, valid two years. Who needs one and how it works.",
+      official="https://israel-entry.piba.gov.il/apply-for-an-eta-il-2/", official_label="israel-entry.piba.gov.il — Official ETA-IL application (Population and Immigration Authority, Israel)",
+      source="Population and Immigration Authority (PIBA), Israel — official ETA-IL portal and help centre, read 5 December 2026",
+      body=[
+       ("h2","Mandatory since 1 January 2025"),
+       ("p","Israel's entry in the authorisation wave is the ETA-IL, run by the Population and Immigration Authority — PIBA. It has been mandatory since 1 January 2025 for nationals of visa-exempt countries: travellers who once simply arrived with a passport must now hold an approved electronic travel authorisation before they board. The system completed its rollout quietly compared with the UK ETA's enforcement headlines, but its legal position is the same. No authorisation, no boarding — the check happens at departure, not at Ben Gurion."),
+       ("h2","The fee: 25 shekels"),
+       ("p","An ETA-IL application costs 25 Israeli shekels — 25 NIS — paid online by card on the official portal, and the fee is non-refundable. Set against its peers, it is the cheapest of the major authorisations: the UK ETA is £20, the future ETIAS is set at €20, and the US ESTA is $40.62. The shekel figure also gives travellers a precise scam test. The official fee is 25 shekels, not a three-figure sum in dollars; any site whose total looks like a visa fee is not the Israeli government, however official its design feels."),
+       ("h2","Who must apply — at every age"),
+       ("p","The ETA-IL is for nationals of countries exempt from Israel's B/2 visitor visa. PIBA's help centre is explicit on the point travellers most often get wrong: any person, regardless of age, arriving from a visa-exempt country must obtain an ETA-IL — babies and children included, with an adult completing the form on a minor's behalf. Israeli citizens and holders of an Israeli identity number do not need one. And if your nationality requires a B/2 visa for Israel, the ETA-IL is not a shortcut around it: the visa route remains your route, and the authorisation is not open to you as a substitute."),
+       ("h2","Validity and stays"),
+       ("p","An approved ETA-IL is valid for two years, or until the passport you applied with expires, whichever comes first, and it covers multiple trips in that window. Each visit under it is capped at 90 days; staying longer requires an extension request to PIBA before the 90 days run out. Two consequences follow from the passport link, both familiar from every system on this site. A new passport ends the authorisation early. And PIBA's help centre adds changes many travellers would not guess: if you obtain a new passport or change your name, gender or country of citizenship, you must apply for a new travel authorisation — and the 25-shekel fee is charged again for each new application."),
+       ("h2","Apply before you book, not before you board"),
+       ("p","PIBA's own recommendation is unusually far-sighted, and worth following literally: submit the application at least 72 hours before booking flight tickets, hotel rooms and other travel expenses — not merely 72 hours before flying. The logic is sound. A decision is normally returned by email, and PIBA does not require you to print it, though carrying the confirmation number is advised. But if an application needs a second look, the traveller who has not yet paid for flights has options the traveller at the check-in desk does not. The authorisation is permission to travel, not a guarantee of entry — the final decision still rests with the border officer on arrival."),
+       ("h2","The official channel, and only the official channel"),
+       ("p","Applications are made on the Population and Immigration Authority's portal, israel-entry.piba.gov.il. The address test is the same one this site teaches for every system: the official site ends in gov.il, and PIBA's help centre — eta@piba.gov.il — sits on the same domain. Intermediary sites are not official, and the fee exposes them instantly, because there is nothing legitimate to add to 25 shekels except a markup. Start from the portal linked below, or from an Israeli embassy or consulate page — never from a search advert."),
+       ("h2","Where ETA-IL sits among its peers"),
+       ("p","The ETA-IL completes the pattern this site exists to track. One by one, the major visa-exempt destinations have moved the border check to before departure: the United States with ESTA, the United Kingdom with its ETA, Canada with the eTA, New Zealand with the NZeTA, Korea with K-ETA, and the European Union with ETIAS still to come. Israel's version is the cheapest of the set and, at two years, as durable as most. What differs between systems is never the shape — an online form, a small fee, a passport link — but the details: the exact fee, the exact validity, the exact official address. Those details are the whole game, and they are why every post on this site ends at the official source."),
+       ("h2","The Wire desk verdict"),
+       ("p","Visa-exempt and heading to Israel: apply on the official PIBA portal, at least 72 hours before you commit money to the trip, and expect to pay exactly 25 shekels per person — children included. Keep the confirmation number, watch the passport-expiry date against the two-year validity, and re-apply if your passport or personal details change. For the cross-system picture, ETA Atlas keeps the comparison in one place."),
+      ]),
  dict(slug="etias-no-start-date-december-2026",
       title="ETIAS still has no start date: the December 2026 status, sourced",
       date="2026-12-04", date_label="4 December 2026", cats=["authorisations"],
@@ -200,8 +278,8 @@ def header(current=""):
 def footer():
     return """<footer class="site-footer"><div class="wrap">
 <p><strong>Travel Rules Wire</strong> — the Wire desk. An independent blog, not a government website. We never file applications and never charge for anything: every post ends with the one official government link.</p>
-<p class="foot-links"><a href="/">Home</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
-<p class="foot-note">Facts checked on 4 December 2026 against official sources. Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
+<p class="foot-links"><a href="/">Home</a> · <a href="/status-board/">Status Board</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
+<p class="foot-note">Facts checked on 5 December 2026 against official sources (status-board rows carry their own last-checked dates). Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
 </div></footer>
 </body></html>
 """
@@ -254,6 +332,7 @@ def page_home():
 <div id="search-results" aria-live="polite"></div>
 </div>{strip}</section>
 <section class="wrap"><h2>Latest from the Wire desk</h2><div class="post-grid">{cards}</div></section>
+<section class="wrap"><h2>Every system, one status board</h2><p>Sixteen authorisations and arrival forms — ETIAS to Laos's LDIF — with live status, the official fee, the one official site and a last-checked date for each: the <a href="/status-board/">Travel Rules Wire status board</a>.</p></section>
 <section class="wrap"><h2>Check your actual trip</h2><p>Reading about a system is step one. Step two is checking your own passport and dates: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> checks authorisations (ETIAS, ESTA, UK ETA, K-ETA and more), and <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> checks digital arrival forms and their filing windows. Both are free, and both link only to official government sites.</p></section>
 </main>
 {footer()}"""
@@ -333,6 +412,7 @@ h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-s
 .post-card{border:2px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:16px 18px}.post-card h3 a{text-decoration:none}.post-meta{color:var(--muted);font-size:.88rem;font-weight:600}
 .post{max-width:760px}.source-box{border:3px solid var(--accent);border-radius:10px;padding:6px 20px 16px;margin:28px 0;background:#fff}.source-box h2{margin-top:.7em}
 .site-footer{border-top:3px solid var(--accent);margin-top:44px;padding:24px 0 34px}.foot-links{margin:.8em 0}.foot-note{color:var(--muted);font-size:.9rem}
+.table-scroll{overflow-x:auto;margin:18px 0}table.status-table{border-collapse:collapse;width:100%;min-width:760px;font-size:.95rem}table.status-table th,table.status-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}table.status-table thead th{background:var(--accent);color:#fff}table.status-table tbody th{border-top:3px solid var(--accent);font-weight:700}.faq-item{border:2px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:4px 18px 10px;margin:14px 0}.faq-item h3{margin-top:.7em}
 @media(max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.post-grid{grid-template-columns:1fr}.glance{grid-template-columns:1fr 1fr}.main-nav{margin-left:0}}
 """
 
@@ -345,10 +425,71 @@ def write(path, content):
     full=os.path.join(ROOT,path); os.makedirs(os.path.dirname(full),exist_ok=True)
     open(full,"w",encoding="utf-8").write(content); return path
 
+STATUS_ROWS = [
+ # system, where, status, fee, official url, official label, checked
+ ("ETIAS", "European Union — 30 countries", "Announced — no start date", "€20 when it opens; nothing is payable now", "https://travel-europe.europa.eu/etias_en", "travel-europe.europa.eu — Official ETIAS portal (EU)", "5 Dec 2026"),
+ ("EES (Entry/Exit System)", "Schengen external borders", "Live — fully operational 10 Apr 2026", "Free — no application; registered at the border", "https://travel-europe.europa.eu/ees_en", "travel-europe.europa.eu — Official EES pages (EU)", "5 Dec 2026"),
+ ("UK ETA", "United Kingdom", "Live — strictly enforced since 25 Feb 2026", "£20", "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta", "GOV.UK — Apply for an ETA", "5 Dec 2026"),
+ ("ESTA", "United States", "Live", "$40.62 (a refusal costs the $10.62 processing part)", "https://esta.cbp.dhs.gov", "esta.cbp.dhs.gov — Official ESTA site (CBP)", "4 Dec 2026"),
+ ("K-ETA", "South Korea", "Live — 22 countries/regions exempt until 31 Dec 2027", "₩10,000 for travellers who still need one", "https://www.k-eta.go.kr", "k-eta.go.kr — Official K-ETA site (Korea Immigration Service)", "4 Dec 2026"),
+ ("Canada eTA", "Canada", "Live", "CA$7", "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html", "Canada.ca — Electronic travel authorization (Government of Canada)", "5 Dec 2026"),
+ ("Australia ETA (subclass 601)", "Australia", "Live — app only", "AUD 20 app service charge; no visa application charge", "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601", "Home Affairs — Electronic Travel Authority (subclass 601)", "5 Dec 2026"),
+ ("NZeTA + IVL", "New Zealand", "Live", "NZ$17 (app) or NZ$23 (web) + NZ$100 IVL = NZ$117 / NZ$123 total", "https://nzeta.immigration.govt.nz/", "Immigration New Zealand — official NZeTA site", "5 Dec 2026"),
+ ("ETA-IL", "Israel", "Live — mandatory since 1 Jan 2025", "₪25", "https://israel-entry.piba.gov.il/", "israel-entry.piba.gov.il — Official ETA-IL portal (PIBA)", "5 Dec 2026"),
+ ("TDAC", "Thailand — arrival form", "Live — since 1 May 2025", "Free — file within 3 days before arrival", "https://tdac.immigration.go.th", "tdac.immigration.go.th — Official TDAC (Thai Immigration Bureau)", "5 Dec 2026"),
+ ("MDAC", "Malaysia — arrival form", "Live", "Free — file within 3 days before arrival", "https://imigresen-online.imi.gov.my/mdac/main", "Immigration Department of Malaysia — MDAC registration", "5 Dec 2026"),
+ ("SG Arrival Card (SGAC)", "Singapore — arrival form", "Live", "Free — file within 3 days before arrival, arrival day included", "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card", "ICA — SG Arrival Card (Singapore)", "5 Dec 2026"),
+ ("India e-Arrival Card", "India — arrival form", "Live — paper card abolished 1 Apr 2026", "Free — file within 72 hours before arrival", "https://indianvisaonline.gov.in/earrival", "Indian Visa Online — e-Arrival Card", "5 Dec 2026"),
+ ("All Indonesia", "Indonesia — arrival form", "Live — mandatory at all entry points since 1 Oct 2025", "Free — file within 3 days before arrival", "https://allindonesia.imigrasi.go.id", "All Indonesia — official arrival declaration (Imigrasi)", "5 Dec 2026"),
+ ("Vietnam Pre-Arrival Information (PAI)", "Vietnam — arrival form", "Pilot — optional, at five international airports", "Free — file within 3 days before arrival", "https://prearrival.immigration.gov.vn", "prearrival.immigration.gov.vn — Immigration Department, Ministry of Public Security", "5 Dec 2026"),
+ ("Laos LDIF", "Laos — arrival form", "Pilot — four checkpoints since 1 Sep 2025", "Free — file within 3 days before arrival and departure", "https://immigration.gov.la", "immigration.gov.la — Lao Department of Immigration (LDIF)", "5 Dec 2026"),
+]
+
+FAQS = [
+ ("Can I apply for ETIAS today?", "No. ETIAS is not in operation, no applications are being collected, and the EU has set no start date. It will announce the date several months in advance. Any site selling an ETIAS today is not the EU."),
+ ("Which travel authorisations are open for applications now?", "The UK ETA (£20), the US ESTA ($40.62), Canada's eTA (CA$7), Australia's ETA (AUD 20 app service charge), New Zealand's NZeTA (NZ$17 in the app or NZ$23 online, plus the NZ$100 IVL for most visitors), Israel's ETA-IL (₪25) and South Korea's K-ETA (₩10,000, unless your country is on the exemption list that runs to 31 December 2027)."),
+ ("How much does the UK ETA cost?", "£20 per person, paid on GOV.UK or in the official UK ETA app. It has cost £20 since 8 April 2026, it is not refundable, and it lasts two years or until the passport it is linked to expires."),
+ ("What is the real total cost of an NZeTA?", "NZ$117 through the official app or NZ$123 on the Immigration New Zealand website. That is the NZeTA fee (NZ$17 or NZ$23) plus the International Visitor Conservation and Tourism Levy of NZ$100, charged in the same transaction."),
+ ("Which digital arrival forms are free?", "All of the ones on our status board: Thailand's TDAC, Malaysia's MDAC, Singapore's SG Arrival Card, India's e-Arrival Card, Indonesia's All Indonesia form, Vietnam's pilot Pre-Arrival Information form and Laos's LDIF are all free on their official sites. A site charging for any of them is not the government."),
+ ("When should I file a digital arrival form?", "Most open only three days — 72 hours — before arrival, including TDAC, MDAC, the SG Arrival Card, India's e-Arrival Card, All Indonesia, Vietnam's PAI and Laos's LDIF. Filing earlier is not possible; filing on the official site inside the window is the whole task."),
+]
+
+def faq_schema():
+    data={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQS]}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def page_status_board():
+    title="Status Board: Every Travel Authorisation & Arrival Form, Checked — Travel Rules Wire"
+    desc="One checked table of every major travel authorisation and digital arrival form: ETIAS, EES, UK ETA, ESTA, K-ETA, Canada eTA, Australia ETA, NZeTA + IVL, ETA-IL, TDAC, MDAC, SGAC, India e-Arrival, All Indonesia, Vietnam PAI and Laos LDIF — status, official fee, official site and last-checked date."
+    rows=""
+    for name,where,status,fee,url,label,checked in STATUS_ROWS:
+        rows+=(f'<tr><th scope="row">{esc(name)}<br><span class="muted">{esc(where)}</span></th>'
+               f'<td>{esc(status)}</td><td>{esc(fee)}</td>'
+               f'<td><a href="{url}" target="_blank" rel="noopener">{esc(label)}</a></td>'
+               f'<td>{esc(checked)}</td></tr>')
+    faq_html="".join(f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q,a in FAQS)
+    body=f"""{header("/status-board/")}
+<main><section class="wrap page-head"><h1>Status board: every system, one table</h1>
+<p class="lede">Every travel authorisation and digital arrival form the Wire desk tracks, on one page: what it is, whether it is live, the official fee, the one official site, and the date we last checked it against that site. If a figure here ever disagrees with the official site, the official site wins — tell us and we will log the change.</p>
+<p class="post-meta">Board checked on 5 December 2026 · Rows carry their own last-checked dates where a system was not re-opened in this pass</p></section>
+<section class="wrap"><div class="table-scroll"><table class="status-table">
+<thead><tr><th scope="col">System</th><th scope="col">Status</th><th scope="col">Official fee</th><th scope="col">Official site — the only link you need</th><th scope="col">Last checked</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p class="src">Fees are the official government charges only. Commercial sites add their own margins on top of the same applications — and charge for arrival forms that are free. Statuses: <strong>Live</strong> = in force now · <strong>Announced — no start date</strong> = legislated but not open · <strong>Pilot</strong> = running at limited checkpoints or on a voluntary basis · <strong>Exempt until</strong> = the system exists but a named list of countries is currently excused from it.</p>
+<h2>What this board does not do</h2>
+<p>It does not tell you whether <em>your</em> passport needs a given authorisation — that depends on your nationality and your trip. For that check, use <a href="https://eta-atlas.pages.dev">ETA Atlas</a> for authorisations and <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> for arrival forms and their filing windows. This board is the change-log layer above both: the dated, sourced record of what each system costs and whether it is live.</p>
+<h2>Frequently asked questions</h2>
+{faq_html}
+</section></main>
+{footer()}"""
+    return head(title,desc,"/status-board/",faq_schema())+body
+
+
 def main():
     urls=[]
     def emit(path,content,url): write(path,content); urls.append(url)
     emit("index.html",page_home(),"/")
+    emit("status-board/index.html",page_status_board(),"/status-board/")
     for p in POSTS: emit(f'posts/{p["slug"]}/index.html',page_post(p),f'/posts/{p["slug"]}/')
     for slug in CATEGORIES: emit(f'category/{slug}/index.html',page_category(slug),f'/category/{slug}/')
     emit("about/index.html",page_about(),"/about/")
@@ -359,7 +500,7 @@ def main():
     write("favicon.svg",FAVICON)
     idx=[{"title":p["title"],"desc":p["desc"],"url":f'/posts/{p["slug"]}/',"date_label":p["date_label"],"text":" ".join(t for _,t in p["body"])} for p in POSTS]
     write("search-index.json",json.dumps(idx,ensure_ascii=False,indent=1))
-    items="".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-04</lastmod></url>\n' for u in urls)
+    items="".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-05</lastmod></url>\n' for u in urls)
     write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+items+"</urlset>\n")
     write("robots.txt",f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write("_headers","/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
