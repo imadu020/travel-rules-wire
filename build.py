@@ -495,6 +495,10 @@ def blog_schema():
     data={"@context":"https://schema.org","@type":"Blog","name":"Travel Rules Wire","description":"The dated change-log for travel authorisations (ETIAS, UK ETA, ESTA, eTAs) and digital arrival forms — every fee rise, delay and launch, dated and sourced.","url":BASE+"/"}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
+def website_schema():
+    data={"@context":"https://schema.org","@type":"WebSite","name":"Travel Rules Wire","description":"The dated change-log for travel authorisations (ETIAS, UK ETA, ESTA, eTAs) and digital arrival forms \u2014 every fee rise, delay and launch, dated and sourced.","url":BASE+"/"}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
 def article_schema(p):
     data={"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"dateModified":p["date"],"mainEntityOfPage":BASE+f'/posts/{p["slug"]}/',"author":{"@type":"Organization","name":"Travel Rules Wire — the Wire desk"},"publisher":{"@type":"Organization","name":"Travel Rules Wire"}}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
@@ -544,7 +548,7 @@ def page_home():
 </main>
 {directory_section()}
 {footer()}"""
-    extra=blog_schema()+'<script src="/assets/js/search.js" defer></script>\n'
+    extra=blog_schema()+website_schema()+'<script src="/assets/js/search.js" defer></script>\n'
     return head(title,desc,"/",extra)+body
 
 def page_post(p):
