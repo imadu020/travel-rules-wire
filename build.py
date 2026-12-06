@@ -336,7 +336,9 @@ POSTS = [
 
 def esc(s): return H.escape(s, quote=True)
 
-def head(title, desc, path, extra=""):
+def head(title, desc, path, extra="", noindex=False):
+    robots = "noindex, follow" if noindex else "index, follow"
+    canon = "" if noindex else f'<link rel="canonical" href="{BASE}{path}">'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -344,7 +346,7 @@ def head(title, desc, path, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{robots}">
 <meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
 <meta name="msvalidate.01" content="1E87C6B7FD19545AFC1FB12AB9DDC39A">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GM7TTQ431P"></script>
@@ -354,13 +356,14 @@ function gtag(){{dataLayer.push(arguments);}}
 gtag('js', new Date());
 gtag('config', 'G-GM7TTQ431P');
 </script>
-<link rel="canonical" href="{BASE}{path}">
+{canon}
 <meta property="og:site_name" content="Travel Rules Wire">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{BASE}{path}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{BASE}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -597,7 +600,7 @@ def page_404():
     body=f"""{header()}
 <main><section class="wrap page-head"><h1>That dispatch does not exist</h1><p class="lede">Start again from the <a href="/">Wire home page</a>, or browse <a href="/category/authorisations/">Authorisations</a>, <a href="/category/arrival-forms/">Arrival Forms</a> and <a href="/category/scam-alerts/">Scam Alerts</a>.</p></section></main>
 {footer()}"""
-    return head(title,desc,"/404.html")+body
+    return head(title,desc,"/404.html",noindex=True)+body
 
 CSS = """/* Travel Rules Wire — hard deep teal-green #00695C on pure white. System fonts only. */
 :root{--accent:#00695C;--ink:#111;--muted:#555;--line:#e2e2e2}
