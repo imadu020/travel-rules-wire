@@ -724,6 +724,19 @@ section.wrap{padding-top:clamp(40px,6vw,64px)}
 .closing-cta{display:inline-block;background:#fff;color:var(--brand-deep);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:var(--r-pill);box-shadow:var(--sh-1);margin-top:10px}
 .closing-cta:hover{transform:translateY(-1px)}
 .site-footer{border-top:none;margin-top:0}
+
+/* === Pass 2 refinement (8 Dec) — focus/selection/motion, anchor offset, card motion === */
+::selection{background:var(--tint-2);color:var(--brand-ink)}
+:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px;border-radius:4px}
+.hero :focus-visible,.closing-band :focus-visible{outline-color:#fff}
+button,input,select,textarea{font:inherit}
+html{scroll-padding-top:84px}
+h1,h2{text-wrap:balance}
+.post-card,.related-card{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+.post-card:hover,.related-card:hover{transform:translateY(-1px)}
+.glance-item strong,table.status-table{font-variant-numeric:tabular-nums}
+@media (max-width:640px){html{scroll-padding-top:132px}table.status-table th,table.status-table td{padding:8px 9px;font-size:.88rem}.glance-item{padding:12px 13px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.post-card:hover,.related-card:hover,.save-btn:hover,.closing-cta:hover{transform:none}}
 """
 
 SAVED_JS = """/* Travel Rules Wire — saved articles. localStorage only, on this device.
