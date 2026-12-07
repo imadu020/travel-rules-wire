@@ -14,7 +14,7 @@ ACCENT = "#00695C"
 
 NAV = [("/", "Home"), ("/status-board/", "Status Board"), ("/category/authorisations/", "Authorisations"),
        ("/category/arrival-forms/", "Arrival Forms"), ("/category/scam-alerts/", "Scam Alerts"),
-       ("/about/", "About")]
+       ("/saved/", "Saved"), ("/about/", "About")]
 
 CATEGORIES = {
     "authorisations": "Authorisations",
@@ -488,6 +488,7 @@ def footer():
 <p class="foot-note">Facts checked on 5 December 2026 against official sources (status-board rows carry their own last-checked dates). Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
 </div></footer>
 <script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/saved.js" defer></script>
 </body></html>
 """
 
@@ -506,14 +507,26 @@ def article_schema(p):
 def cat_links(p):
     return " · ".join(f'<a href="/category/{c}/">{CATEGORIES[c]}</a>' for c in p["cats"])
 
+def save_button(p):
+    cat = CATEGORIES[p["cats"][0]] if p["cats"] else ""
+    return (f'<button type="button" class="save-btn" data-save data-slug="{p["slug"]}" '
+            f'data-title="{esc(p["title"])}" data-url="/posts/{p["slug"]}/" '
+            f'data-category="{esc(cat)}" aria-pressed="false">Save</button>')
+
 def post_card(p):
     return (f'<article class="post-card"><p class="post-meta">{p["date_label"]} · {cat_links(p)}</p>'
             f'<h3><a href="/posts/{p["slug"]}/">{esc(p["title"])}</a></h3><p>{esc(p["desc"])}</p>'
-            f'<p><a href="/posts/{p["slug"]}/">Read the Wire post →</a></p></article>')
+            f'<p><a href="/posts/{p["slug"]}/">Read the Wire post →</a> {save_button(p)}</p></article>')
 
-def body_html(p):
+def cards_with_ad(posts):
+    cards = [post_card(p) for p in posts]
+    if len(cards) > 3:
+        cards.insert(3, '<div class="ad-slot" data-slot="in-content"></div>')
+    return "".join(cards)
+
+def body_html(p, with_ad=False):
     out=[]
-    for kind, text in p["body"]:
+    for idx, (kind, text) in enumerate(p["body"]):
         if kind=="h2": out.append(f"<h2>{esc(text)}</h2>")
         else:
             # allow sister-site links in two known sentences via simple markers already plain text; add links after
@@ -526,10 +539,12 @@ def body_html(p):
             t=t.replace("Arrival Atlas covers the e-Arrival Card&#x27;s window and exemptions in full", '<a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> covers the e-Arrival Card\'s window and exemptions in full')
             t=t.replace("ETA Atlas&#x27;s official-links pages or Arrival Atlas&#x27;s scam checker", '<a href="https://eta-atlas.pages.dev">ETA Atlas</a>\'s official-links pages or <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a>\'s scam checker')
             out.append(f"<p>{t}</p>")
+        if with_ad and idx == 1:
+            out.append('<div class="ad-slot" data-slot="in-content"></div>')
     return "\n".join(out)
 
 def page_home():
-    cards="".join(post_card(p) for p in POSTS)
+    cards=cards_with_ad(POSTS)
     title="Travel Rules Wire — ETIAS, UK ETA, ESTA & Arrival Form Changes, Dated and Sourced"
     desc="The dated change-log for travel authorisations and digital arrival forms: ETIAS delays, the €20 fee law, UK ETA at £20, ESTA at $40.62, K-ETA to 2027 — every post sourced to the official site."
     strip="""<div class="glance wrap"><div class="glance-item"><strong>ETIAS</strong><span>Not live · No start date · €20</span></div><div class="glance-item"><strong>EES</strong><span>Fully live 10 Apr 2026 · Free</span></div><div class="glance-item"><strong>UK ETA</strong><span>Live · £20 · Enforced 25 Feb 2026</span></div><div class="glance-item"><strong>ESTA</strong><span>Live · $40.62</span></div><div class="glance-item"><strong>K-ETA</strong><span>22 countries exempt to 31 Dec 2027</span></div><div class="glance-item"><strong>TDAC</strong><span>Free · ≥10% used fake sites (Mar 2026)</span></div></div>"""
@@ -537,8 +552,10 @@ def page_home():
 <main>
 <section class="hero"><div class="wrap">
 <p class="hero-kicker">THE WIRE DESK · DATED · SOURCED · OFFICIAL LINKS ONLY</p>
-<h1>Travel rules change. <span class="hl">We log every change.</span></h1>
+<h1>Know the <span class="hl">real fee</span> and the official link — before you travel.</h1>
 <p class="lede">Travel Rules Wire is the dated change-log for travel authorisations — ETIAS, UK ETA, ESTA, K-ETA — and digital arrival forms. Every fee rise, delay and launch, checked against the official government source and stamped with the date we checked it. No rumours, no look-alike links.</p>
+<p class="hero-free">{len(POSTS)} in-depth posts · free to read · no sign-up</p>
+<p class="hero-note">The Wire covers the systems and routes it has checked so far — and travel rules change, so always confirm on the official site before you travel.</p>
 <label class="search-label">Search the Wire <input type="search" id="wire-search" placeholder="Try: ETIAS fee, UK ETA, ESTA, scam…" autocomplete="off"></label>
 <div id="search-results" aria-live="polite"></div>
 </div>{strip}</section>
@@ -559,7 +576,8 @@ def page_post(p):
 <p class="crumb"><a href="/">Home</a> / {cat_links(p)}</p>
 <h1>{esc(p["title"])}</h1>
 <p class="post-meta">By the Wire desk · {p["date_label"]} · {CHECKED_LINE}</p>
-{body_html(p)}
+<p>{save_button(p)}</p>
+{body_html(p, with_ad=True)}
 <div class="source-box"><h2>Official source — the only link you need</h2><p><a href="{p["official"]}" target="_blank" rel="noopener">{esc(p["official_label"])}</a></p><p class="src">Source: {esc(p["source"])}. {CHECKED_LINE}. Confirm on the official site before you travel — rules change.</p></div>
 <p>More checks: <a href="https://eta-atlas.pages.dev">ETA Atlas — authorisation checker</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas — arrival form checker</a></p>
 </article>
@@ -571,7 +589,7 @@ def page_post(p):
 def page_category(slug):
     name=CATEGORIES[slug]
     posts=[p for p in POSTS if slug in p["cats"]]
-    cards="".join(post_card(p) for p in posts) or "<p>No posts filed here yet.</p>"
+    cards=cards_with_ad(posts) or "<p>No posts filed here yet.</p>"
     title=f"{name} — Travel Rules Wire"
     desc=f"Every Travel Rules Wire post in {name}: dated, sourced, and ending with the official government link only."
     body=f"""{header(f'/category/{slug}/')}
@@ -579,6 +597,15 @@ def page_category(slug):
 <section class="wrap"><div class="post-grid">{cards}</div></section></main>
 {footer()}"""
     return head(title,desc,f'/category/{slug}/',blog_schema())+body
+
+def page_saved():
+    title="Saved articles — Travel Rules Wire"
+    desc="The Travel Rules Wire posts you saved on this device. Saves live only in your browser — no account, nothing leaves your device."
+    body=f"""{header("/saved/")}
+<main><section class="wrap page-head"><h1>Saved articles</h1><p class="lede">Posts you saved with the Save button, kept on this device only — no account and nothing is sent anywhere.</p></section>
+<section class="wrap"><p id="saved-empty">You haven't saved anything yet — tap Save on any post.</p><div class="post-grid" id="saved-list"></div></section></main>
+{footer()}"""
+    return head(title,desc,"/saved/")+body
 
 def page_about():
     title="About — Travel Rules Wire"
@@ -594,7 +621,7 @@ def page_privacy():
     desc="Travel Rules Wire collects no personal data: no accounts, no applications, search runs in your browser over a static index."
     body=f"""{header("/privacy/")}
 <main><section class="wrap page-head"><h1>Privacy</h1></section>
-<section class="wrap"><p>Travel Rules Wire has no accounts, no application forms and no newsletters. The search box on the home page runs entirely in your browser over a static post index — what you type is never stored or sent anywhere.</p><p>We never ask for passport details, travel documents or payment information. When you follow a link to an official government site, that site's own privacy policy applies.</p><p>This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p></section></main>
+<section class="wrap"><p>Travel Rules Wire has no accounts, no application forms and no newsletters. The search box on the home page runs entirely in your browser over a static post index — what you type is never stored or sent anywhere.</p><p>We never ask for passport details, travel documents or payment information. When you follow a link to an official government site, that site's own privacy policy applies.</p><p>Articles you save with the Save button are stored only in your browser's local storage on this device — the list is never sent to us or anyone else, and clearing your browser data removes it.</p><p>This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p></section></main>
 {footer()}"""
     return head(title,desc,"/privacy/")+body
 
@@ -640,6 +667,66 @@ h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-s
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
 @media (max-width:760px){.ad-slot.leader-slot{display:none}}
+.hero-free{font-weight:800;font-size:1.05rem;color:#80CBC4;margin:.9em 0 .2em}
+.hero-note{color:#ccc;max-width:800px;font-size:.95rem}
+.post-grid .ad-slot{grid-column:1/-1;margin:0 auto}
+.save-btn{font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:7px;padding:5px 12px}
+.save-btn:hover{background:#E0F2F1}
+.save-btn.is-saved{background:var(--accent);color:#fff}
+"""
+
+SAVED_JS = """/* Travel Rules Wire — saved articles. localStorage only, on this device.
+   Stores slug + title + url + category for each saved post. No accounts. */
+(function () {
+  var KEY = "trw-saved-articles";
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function store(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function isSaved(slug) { return load().some(function (x) { return x.slug === slug; }); }
+  function paint() {
+    document.querySelectorAll("[data-save]").forEach(function (btn) {
+      var on = isSaved(btn.getAttribute("data-slug"));
+      btn.textContent = on ? "Saved \\u2713" : "Save";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("is-saved", on);
+    });
+  }
+  function toggle(btn) {
+    var slug = btn.getAttribute("data-slug");
+    var list = load();
+    if (isSaved(slug)) { list = list.filter(function (x) { return x.slug !== slug; }); }
+    else {
+      list.push({ slug: slug, title: btn.getAttribute("data-title") || slug,
+                  url: btn.getAttribute("data-url") || ("/posts/" + slug + "/"),
+                  category: btn.getAttribute("data-category") || "" });
+    }
+    store(list); paint(); renderSavedPage();
+  }
+  function esc(s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+  function renderSavedPage() {
+    var listEl = document.getElementById("saved-list");
+    if (!listEl) return;
+    var empty = document.getElementById("saved-empty");
+    var list = load();
+    if (empty) empty.style.display = list.length ? "none" : "";
+    listEl.innerHTML = list.map(function (x) {
+      return '<article class="post-card"><p class="post-meta">' + esc(x.category) + '</p>' +
+        '<h3><a href="' + esc(x.url) + '">' + esc(x.title) + '</a></h3>' +
+        '<p><a href="' + esc(x.url) + '">Read the Wire post \\u2192</a> ' +
+        '<button type="button" class="save-btn" data-save data-slug="' + esc(x.slug) + '" data-title="' + esc(x.title) +
+        '" data-url="' + esc(x.url) + '" data-category="' + esc(x.category) + '" aria-pressed="true">Saved \\u2713</button></p></article>';
+    }).join("");
+    paint();
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-save]") : null;
+    if (btn) toggle(btn);
+  });
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", function () { paint(); renderSavedPage(); }); }
+  else { paint(); renderSavedPage(); }
+})();
 """
 
 JS = """(function(){var i=document.getElementById('wire-search'),r=document.getElementById('search-results');if(!i)return;var data=[];fetch('/search-index.json').then(function(x){return x.json()}).then(function(j){data=j});i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.innerHTML='';return}var hits=data.filter(function(p){return (p.title+' '+p.desc+' '+p.text).toLowerCase().indexOf(q)>-1}).slice(0,6);r.innerHTML=hits.length?hits.map(function(p){return '<a href="'+p.url+'"><strong>'+p.title+'</strong><br><span>'+p.date_label+'</span></a>'}).join(''):'<p>No Wire post matches that yet.</p>'});})();
@@ -718,11 +805,13 @@ def main():
     emit("status-board/index.html",page_status_board(),"/status-board/")
     for p in POSTS: emit(f'posts/{p["slug"]}/index.html',page_post(p),f'/posts/{p["slug"]}/')
     for slug in CATEGORIES: emit(f'category/{slug}/index.html',page_category(slug),f'/category/{slug}/')
+    emit("saved/index.html",page_saved(),"/saved/")
     emit("about/index.html",page_about(),"/about/")
     emit("privacy/index.html",page_privacy(),"/privacy/")
     write("404.html",page_404())
     write("assets/css/style.css",CSS)
     write("assets/js/search.js",JS)
+    write("assets/js/saved.js",SAVED_JS)
     write("favicon.svg",FAVICON)
     idx=[{"title":p["title"],"desc":p["desc"],"url":f'/posts/{p["slug"]}/',"date_label":p["date_label"],"text":" ".join(t for _,t in p["body"])} for p in POSTS]
     write("search-index.json",json.dumps(idx,ensure_ascii=False,indent=1))
