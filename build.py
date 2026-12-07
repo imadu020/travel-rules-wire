@@ -365,7 +365,12 @@ gtag('config', 'G-GM7TTQ431P');
 <meta property="og:image" content="{BASE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -377,7 +382,7 @@ def header(current=""):
     links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u==current else ""}>{t}</a>' for u,t in NAV)
     return f"""<body>
 <header class="site-header"><div class="wrap header-in">
-<a class="logo" href="/"><span class="logo-mark">W</span>Travel Rules Wire</a>
+<a class="logo" href="/"><img class="logo-mark" src="/logo.svg" alt="" width="34" height="34">Travel Rules Wire</a>
 <nav class="main-nav" aria-label="Main">{links}</nav>
 </div></header>
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
@@ -652,7 +657,7 @@ CSS = """/* Travel Rules Wire — hard deep teal-green #00695C on pure white. Sy
 h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-spacing:-.02em}h2{font-size:1.4rem;margin:1.5em 0 .5em;font-weight:800}h3{font-size:1.08rem;margin:.4em 0}
 .lede{font-size:1.12rem;max-width:800px}.muted,.src{color:var(--muted);font-size:.9rem}.crumb{color:var(--muted);font-size:.92rem}.notes li{margin:.35em 0}
 .site-header{border-bottom:3px solid var(--accent);background:#fff;position:sticky;top:0;z-index:20}.header-in{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.22rem;text-decoration:none}.logo-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:var(--accent);color:#fff;border-radius:7px;font-weight:800}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.22rem;text-decoration:none}.logo-mark{width:34px;height:34px;border-radius:8px;display:block;flex:none}
 .main-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.main-nav a{text-decoration:none;padding:7px 11px;border-radius:7px;font-weight:600;font-size:.95rem}.main-nav a:hover{background:#E0F2F1}.main-nav a[aria-current="page"]{background:var(--ink);color:#fff}
 .hero{background:var(--ink);color:#fff;padding:48px 0 0}.hero h1{color:#fff;font-size:2.6rem}.hero .hl{background:var(--accent);color:#fff;padding:0 8px;border-radius:4px}.hero .lede{color:#eee}.hero-kicker{font-weight:700;letter-spacing:.08em;font-size:.82rem;color:#80CBC4}
 .search-label{display:block;font-weight:700;margin:22px 0 6px;max-width:640px}.search-label input{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;border:2px solid #fff;border-radius:8px;background:#fff;color:var(--ink)}
@@ -778,7 +783,8 @@ SAVED_JS = """/* Travel Rules Wire — saved articles. localStorage only, on thi
 JS = """(function(){var i=document.getElementById('wire-search'),r=document.getElementById('search-results');if(!i)return;var data=[];fetch('/search-index.json').then(function(x){return x.json()}).then(function(j){data=j});i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.innerHTML='';return}var hits=data.filter(function(p){return (p.title+' '+p.desc+' '+p.text).toLowerCase().indexOf(q)>-1}).slice(0,6);r.innerHTML=hits.length?hits.map(function(p){return '<a href="'+p.url+'"><strong>'+p.title+'</strong><br><span>'+p.date_label+'</span></a>'}).join(''):'<p>No Wire post matches that yet.</p>'});})();
 """
 
-FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#00695C"/><text x="32" y="44" font-family="system-ui,sans-serif" font-size="36" font-weight="800" fill="#ffffff" text-anchor="middle">W</text></svg>\n'
+LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#00695C"/><path d="M55 9 L8 27 L23 36 L27 54 L36 42 Z" fill="#ffffff"/><path d="M55 9 L23 36 L36 42 Z" fill="#4DB6AC"/></svg>\n'
+FAVICON = LOGO_SVG
 
 def write(path, content):
     full=os.path.join(ROOT,path); os.makedirs(os.path.dirname(full),exist_ok=True)
@@ -859,6 +865,7 @@ def main():
     write("assets/js/search.js",JS)
     write("assets/js/saved.js",SAVED_JS)
     write("favicon.svg",FAVICON)
+    write("logo.svg",LOGO_SVG)
     idx=[{"title":p["title"],"desc":p["desc"],"url":f'/posts/{p["slug"]}/',"date_label":p["date_label"],"text":" ".join(t for _,t in p["body"])} for p in POSTS]
     write("search-index.json",json.dumps(idx,ensure_ascii=False,indent=1))
     items="".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-05</lastmod></url>\n' for u in urls)
