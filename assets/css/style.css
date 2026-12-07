@@ -38,3 +38,37 @@ h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-s
 .save-btn{font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:7px;padding:5px 12px}
 .save-btn:hover{background:#E0F2F1}
 .save-btn.is-saved{background:var(--accent);color:#fff}
+
+/* === Design Elevation (kit) — #00695C as field; identity hex unchanged === */
+:root{--brand:#00695C;--brand-deep:#00332B;--brand-ink:#00473D;--tint-1:color-mix(in srgb,var(--brand) 7%,#fff);--tint-2:color-mix(in srgb,var(--brand) 14%,#fff);--line-c:color-mix(in srgb,var(--brand) 18%,#fff);--sh-1:0 1px 2px rgba(0,51,43,.06),0 10px 30px -12px rgba(0,51,43,.18);--sh-2:0 2px 4px rgba(0,51,43,.08),0 24px 48px -16px rgba(0,51,43,.28);--r-s:10px;--r-m:14px;--r-l:20px;--r-pill:999px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16.5px}
+.wrap{max-width:1180px;padding:0 24px}
+h1{font-size:clamp(2rem,4vw,2.6rem);letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em;line-height:1.15}
+.lede{font-size:1.2rem;line-height:1.55}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--brand-ink);margin:0 0 10px}
+.eyebrow.on-deep{color:#80CBC4}
+section.wrap{padding-top:clamp(40px,6vw,64px)}
+.band-tint{background:var(--tint-1);padding:clamp(56px,9vw,88px) 0;margin-top:clamp(40px,6vw,64px)}
+.band-tint .wrap{padding-top:0}
+.hero{background:linear-gradient(168deg,#00473D,var(--brand-deep) 62%,#001F19);padding:clamp(56px,8vw,88px) 0 0}
+.hero h1{font-size:clamp(2.5rem,5.2vw,3.9rem);line-height:1.05}
+.hero-kicker{font-size:12px;letter-spacing:.14em;color:#80CBC4}
+.glance{border-top:none;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--sh-2);margin-bottom:-30px;position:relative;z-index:2}
+.post-card{border:1px solid var(--line-c);border-top:none;border-radius:var(--r-m);padding:24px;background:#fff;box-shadow:var(--sh-1)}
+.post-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.related-card{border:1px solid var(--line-c);border-top:none;border-radius:var(--r-m);padding:20px;box-shadow:var(--sh-1)}
+.related-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.faq-item{border:1px solid var(--line-c);border-top:none;border-radius:var(--r-m);padding:18px 22px;background:#fff;box-shadow:var(--sh-1)}
+.save-btn{border-radius:var(--r-pill);padding:8px 16px;transition:all .18s}
+.save-btn:hover{transform:translateY(-1px)}
+.page-head{padding-top:0}
+.page-head-band{background:var(--tint-1);padding:clamp(36px,5vw,52px) 0 8px}
+.source-box{border-radius:var(--r-m)}
+.closing-band{background:linear-gradient(168deg,#00473D,var(--brand-deep) 65%,#001F19);color:#fff;padding:clamp(56px,9vw,88px) 0;margin-top:56px}
+.closing-band h2{color:#fff;margin:.1em 0 .35em}
+.closing-band p{color:#D9EFEB;max-width:760px}
+.closing-band .fine{color:#80CBC4;font-size:.9rem}
+.closing-cta{display:inline-block;background:#fff;color:var(--brand-deep);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:var(--r-pill);box-shadow:var(--sh-1);margin-top:10px}
+.closing-cta:hover{transform:translateY(-1px)}
+.site-footer{border-top:none;margin-top:0}

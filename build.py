@@ -366,6 +366,9 @@ gtag('config', 'G-GM7TTQ431P');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 {extra}</head>
 """
@@ -481,8 +484,17 @@ def directory_section():
 """
 
 
+CLOSING_BAND = """<section class="closing-band"><div class="wrap">
+  <p class="eyebrow on-deep">Travel Rules Wire</p>
+  <h2>Know the real fee and the official link \u2014 before you travel.</h2>
+  <p>Every fee rise, delay and launch on this Wire is checked against the official government source and stamped with the date we checked it. The status board keeps all sixteen systems, their fees and their one official site on a single page.</p>
+  <a class="closing-cta" href="/status-board/">Open the status board</a>
+  <p class="fine">An independent blog, not a government website. We never file applications and never charge for anything: every post ends with the one official government link.</p>
+</div></section>
+"""
+
 def footer():
-    return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + """<footer class="site-footer"><div class="wrap">
+    return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + CLOSING_BAND + """<footer class="site-footer"><div class="wrap">
 <p><strong>Travel Rules Wire</strong> — the Wire desk. An independent blog, not a government website. We never file applications and never charge for anything: every post ends with the one official government link.</p>
 <p class="foot-links"><a href="/">Home</a> · <a href="/status-board/">Status Board</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/a9bf57cb10d0f22a84abfb54031fea22" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 <p class="foot-note">Facts checked on 5 December 2026 against official sources (status-board rows carry their own last-checked dates). Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
@@ -559,9 +571,9 @@ def page_home():
 <label class="search-label">Search the Wire <input type="search" id="wire-search" placeholder="Try: ETIAS fee, UK ETA, ESTA, scam…" autocomplete="off"></label>
 <div id="search-results" aria-live="polite"></div>
 </div>{strip}</section>
-<section class="wrap"><h2>Latest from the Wire desk</h2><div class="post-grid">{cards}</div></section>
-<section class="wrap"><h2>Every system, one status board</h2><p>Sixteen authorisations and arrival forms — ETIAS to Laos's LDIF — with live status, the official fee, the one official site and a last-checked date for each: the <a href="/status-board/">Travel Rules Wire status board</a>.</p></section>
-<section class="wrap"><h2>Check your actual trip</h2><p>Reading about a system is step one. Step two is checking your own passport and dates: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> checks authorisations (ETIAS, ESTA, UK ETA, K-ETA and more), and <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> checks digital arrival forms and their filing windows. Both are free, and both link only to official government sites.</p></section>
+<section class="wrap"><p class="eyebrow">Latest posts</p><h2>Latest from the Wire desk</h2><div class="post-grid">{cards}</div></section>
+<section class="band-tint"><div class="wrap"><p class="eyebrow">Status board</p><h2>Every system, one status board</h2><p>Sixteen authorisations and arrival forms — ETIAS to Laos's LDIF — with live status, the official fee, the one official site and a last-checked date for each: the <a href="/status-board/">Travel Rules Wire status board</a>.</p></div></section>
+<section class="wrap"><p class="eyebrow">Your trip</p><h2>Check your actual trip</h2><p>Reading about a system is step one. Step two is checking your own passport and dates: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> checks authorisations (ETIAS, ESTA, UK ETA, K-ETA and more), and <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> checks digital arrival forms and their filing windows. Both are free, and both link only to official government sites.</p></section>
 </main>
 {directory_section()}
 {footer()}"""
@@ -673,6 +685,40 @@ h1{font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-s
 .save-btn{font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:7px;padding:5px 12px}
 .save-btn:hover{background:#E0F2F1}
 .save-btn.is-saved{background:var(--accent);color:#fff}
+
+/* === Design Elevation (kit) — #00695C as field; identity hex unchanged === */
+:root{--brand:#00695C;--brand-deep:#00332B;--brand-ink:#00473D;--tint-1:color-mix(in srgb,var(--brand) 7%,#fff);--tint-2:color-mix(in srgb,var(--brand) 14%,#fff);--line-c:color-mix(in srgb,var(--brand) 18%,#fff);--sh-1:0 1px 2px rgba(0,51,43,.06),0 10px 30px -12px rgba(0,51,43,.18);--sh-2:0 2px 4px rgba(0,51,43,.08),0 24px 48px -16px rgba(0,51,43,.28);--r-s:10px;--r-m:14px;--r-l:20px;--r-pill:999px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16.5px}
+.wrap{max-width:1180px;padding:0 24px}
+h1{font-size:clamp(2rem,4vw,2.6rem);letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em;line-height:1.15}
+.lede{font-size:1.2rem;line-height:1.55}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--brand-ink);margin:0 0 10px}
+.eyebrow.on-deep{color:#80CBC4}
+section.wrap{padding-top:clamp(40px,6vw,64px)}
+.band-tint{background:var(--tint-1);padding:clamp(56px,9vw,88px) 0;margin-top:clamp(40px,6vw,64px)}
+.band-tint .wrap{padding-top:0}
+.hero{background:linear-gradient(168deg,#00473D,var(--brand-deep) 62%,#001F19);padding:clamp(56px,8vw,88px) 0 0}
+.hero h1{font-size:clamp(2.5rem,5.2vw,3.9rem);line-height:1.05}
+.hero-kicker{font-size:12px;letter-spacing:.14em;color:#80CBC4}
+.glance{border-top:none;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--sh-2);margin-bottom:-30px;position:relative;z-index:2}
+.post-card{border:1px solid var(--line-c);border-top:none;border-radius:var(--r-m);padding:24px;background:#fff;box-shadow:var(--sh-1)}
+.post-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.related-card{border:1px solid var(--line-c);border-top:none;border-radius:var(--r-m);padding:20px;box-shadow:var(--sh-1)}
+.related-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.faq-item{border:1px solid var(--line-c);border-top:none;border-radius:var(--r-m);padding:18px 22px;background:#fff;box-shadow:var(--sh-1)}
+.save-btn{border-radius:var(--r-pill);padding:8px 16px;transition:all .18s}
+.save-btn:hover{transform:translateY(-1px)}
+.page-head{padding-top:0}
+.page-head-band{background:var(--tint-1);padding:clamp(36px,5vw,52px) 0 8px}
+.source-box{border-radius:var(--r-m)}
+.closing-band{background:linear-gradient(168deg,#00473D,var(--brand-deep) 65%,#001F19);color:#fff;padding:clamp(56px,9vw,88px) 0;margin-top:56px}
+.closing-band h2{color:#fff;margin:.1em 0 .35em}
+.closing-band p{color:#D9EFEB;max-width:760px}
+.closing-band .fine{color:#80CBC4;font-size:.9rem}
+.closing-cta{display:inline-block;background:#fff;color:var(--brand-deep);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:var(--r-pill);box-shadow:var(--sh-1);margin-top:10px}
+.closing-cta:hover{transform:translateY(-1px)}
+.site-footer{border-top:none;margin-top:0}
 """
 
 SAVED_JS = """/* Travel Rules Wire — saved articles. localStorage only, on this device.
