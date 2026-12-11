@@ -36,7 +36,7 @@
     if (empty) empty.style.display = list.length ? "none" : "";
     listEl.innerHTML = list.map(function (x) {
       return '<article class="post-card"><p class="post-meta">' + esc(x.category) + '</p>' +
-        '<h3><a href="' + esc(x.url) + '">' + esc(x.title) + '</a></h3>' +
+        '<h2><a href="' + esc(x.url) + '">' + esc(x.title) + '</a></h2>' +
         '<p><a href="' + esc(x.url) + '">Read the Wire post \u2192</a> ' +
         '<button type="button" class="save-btn" data-save data-slug="' + esc(x.slug) + '" data-title="' + esc(x.title) +
         '" data-url="' + esc(x.url) + '" data-category="' + esc(x.category) + '" aria-pressed="true">Saved \u2713</button></p></article>';

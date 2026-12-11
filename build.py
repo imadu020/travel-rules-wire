@@ -430,6 +430,7 @@ gtag('config', 'G-GM7TTQ431P');
 def header(current=""):
     links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u==current else ""}>{t}</a>' for u,t in NAV)
     return f"""<body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap header-in">
 <a class="logo" href="/"><img class="logo-mark" src="/logo.svg" alt="" width="34" height="34">Travel Rules Wire</a>
 <nav class="main-nav" aria-label="Main">{links}</nav>
@@ -581,7 +582,7 @@ def save_button(p):
 
 def post_card(p):
     return (f'<article class="post-card"><p class="post-meta">{p["date_label"]} · {cat_links(p)}</p>'
-            f'<h3><a href="/posts/{p["slug"]}/">{esc(p["title"])}</a></h3><p>{esc(p["desc"])}</p>'
+            f'<h2><a href="/posts/{p["slug"]}/">{esc(p["title"])}</a></h2><p>{esc(p["desc"])}</p>'
             f'<p><a href="/posts/{p["slug"]}/">Read the Wire post →</a> {save_button(p)}</p></article>')
 
 def cards_with_ad(posts):
@@ -615,7 +616,7 @@ def page_home():
     desc="The dated change-log for travel authorisations and digital arrival forms: ETIAS delays, the €20 fee law, UK ETA at £20, ESTA at $40.62, K-ETA to 2027 — every post sourced to the official site."
     strip="""<div class="glance wrap"><div class="glance-item"><strong>ETIAS</strong><span>Not live · No start date · €20</span></div><div class="glance-item"><strong>EES</strong><span>Fully live 10 Apr 2026 · Free</span></div><div class="glance-item"><strong>UK ETA</strong><span>Live · £20 · Enforced 25 Feb 2026</span></div><div class="glance-item"><strong>ESTA</strong><span>Live · $40.62</span></div><div class="glance-item"><strong>K-ETA</strong><span>22 countries exempt to 31 Dec 2027</span></div><div class="glance-item"><strong>TDAC</strong><span>Free · ≥10% used fake sites (Mar 2026)</span></div></div>"""
     body=f"""{header("/")}
-<main>
+<main id="main" tabindex="-1">
 <section class="hero"><div class="wrap">
 <p class="hero-kicker">THE WIRE DESK · DATED · SOURCED · OFFICIAL LINKS ONLY</p>
 <h1>Know the <span class="hl">real fee</span> and the official link — before you travel.</h1>
@@ -638,7 +639,7 @@ def page_post(p):
     others="".join(post_card(o) for o in POSTS if o["slug"]!=p["slug"]) 
     title=p["title"]+" | Travel Rules Wire"
     body=f"""{header()}
-<main><article class="wrap post">
+<main id="main" tabindex="-1"><article class="wrap post">
 <p class="crumb"><a href="/">Home</a> / {cat_links(p)}</p>
 <h1>{esc(p["title"])}</h1>
 <p class="post-meta">By the Wire desk · {p["date_label"]} · {CHECKED_LINE}</p>
@@ -659,7 +660,7 @@ def page_category(slug):
     title=f"{name} — Travel Rules Wire"
     desc=f"Every Travel Rules Wire post in {name}: dated, sourced, and ending with the official government link only."
     body=f"""{header(f'/category/{slug}/')}
-<main><section class="wrap page-head"><h1>{name}</h1><p class="lede">{esc(desc)}</p></section>
+<main id="main" tabindex="-1"><section class="wrap page-head"><h1>{name}</h1><p class="lede">{esc(desc)}</p></section>
 <section class="wrap"><div class="post-grid">{cards}</div></section></main>
 {footer()}"""
     return head(title,desc,f'/category/{slug}/',blog_schema())+body
@@ -668,7 +669,7 @@ def page_saved():
     title="Saved articles — Travel Rules Wire"
     desc="The Travel Rules Wire posts you saved on this device. Saves live only in your browser — no account, nothing leaves your device."
     body=f"""{header("/saved/")}
-<main><section class="wrap page-head"><h1>Saved articles</h1><p class="lede">Posts you saved with the Save button, kept on this device only — no account and nothing is sent anywhere.</p></section>
+<main id="main" tabindex="-1"><section class="wrap page-head"><h1>Saved articles</h1><p class="lede">Posts you saved with the Save button, kept on this device only — no account and nothing is sent anywhere.</p></section>
 <section class="wrap"><p id="saved-empty">You haven't saved anything yet — tap Save on any post.</p><div class="post-grid" id="saved-list"></div></section></main>
 {footer()}"""
     return head(title,desc,"/saved/")+body
@@ -677,7 +678,7 @@ def page_about():
     title="About — Travel Rules Wire"
     desc="Travel Rules Wire is the Wire desk's dated, sourced change-log for travel authorisations and digital arrival forms. Independent, not a government site."
     body=f"""{header("/about/")}
-<main><section class="wrap page-head"><h1>About the Wire</h1></section>
+<main id="main" tabindex="-1"><section class="wrap page-head"><h1>About the Wire</h1></section>
 <section class="wrap"><p>Travel authorisations and arrival forms are the fastest-moving paperwork in travel — and the least honestly covered. Fees rise in delegated regulations nobody reads, start dates slip off official portals without announcement, and look-alike websites charge travellers for forms that are free. Travel Rules Wire exists to keep a public, dated record of those changes.</p><h2>How the Wire desk works</h2><ul class="notes"><li>Every fact is checked against an official or primary source, named in the post's source box.</li><li>Every post carries a checked-on date. When a rule changes, we update the post and say what changed.</li><li>Every post ends with the official government link only — never a commercial or look-alike site.</li><li>Unverifiable details are omitted, not guessed.</li></ul><h2>What we are not</h2><ul class="notes"><li>Not a government website, and not connected to any government.</li><li>Not an application service. We never file anything, hold documents or take payments.</li><li>Not immigration advice. For personal cases, use the official site or a licensed adviser.</li></ul><p>Travel Rules Wire sits alongside <a href="https://eta-atlas.pages.dev">ETA Atlas</a> (authorisation checkers) and <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> (arrival-form checkers) in the same fleet of free guides.</p></section></main>
 {footer()}"""
     return head(title,desc,"/about/")+body
@@ -686,7 +687,7 @@ def page_privacy():
     title="Privacy — Travel Rules Wire"
     desc="Travel Rules Wire collects no personal data: no accounts, no applications, search runs in your browser over a static index."
     body=f"""{header("/privacy/")}
-<main><section class="wrap page-head"><h1>Privacy</h1></section>
+<main id="main" tabindex="-1"><section class="wrap page-head"><h1>Privacy</h1></section>
 <section class="wrap"><p>Travel Rules Wire has no accounts, no application forms and no newsletters. The search box on the home page runs entirely in your browser over a static post index — what you type is never stored or sent anywhere.</p><p>We never ask for passport details, travel documents or payment information. When you follow a link to an official government site, that site's own privacy policy applies.</p><p>Articles you save with the Save button are stored only in your browser's local storage on this device — the list is never sent to us or anyone else, and clearing your browser data removes it.</p><p>This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p></section></main>
 {footer()}"""
     return head(title,desc,"/privacy/")+body
@@ -695,7 +696,7 @@ def page_404():
     title="Page not found — Travel Rules Wire"
     desc="That page does not exist. Start from the Travel Rules Wire home page."
     body=f"""{header()}
-<main><section class="wrap page-head"><h1>That dispatch does not exist</h1><p class="lede">Start again from the <a href="/">Wire home page</a>, or browse <a href="/category/authorisations/">Authorisations</a>, <a href="/category/arrival-forms/">Arrival Forms</a> and <a href="/category/scam-alerts/">Scam Alerts</a>.</p></section></main>
+<main id="main" tabindex="-1"><section class="wrap page-head"><h1>That dispatch does not exist</h1><p class="lede">Start again from the <a href="/">Wire home page</a>, or browse <a href="/category/authorisations/">Authorisations</a>, <a href="/category/arrival-forms/">Arrival Forms</a> and <a href="/category/scam-alerts/">Scam Alerts</a>.</p></section></main>
 {footer()}"""
     return head(title,desc,"/404.html",noindex=True)+body
 
@@ -788,6 +789,11 @@ h1,h2{text-wrap:balance}
 .glance-item strong,table.status-table{font-variant-numeric:tabular-nums}
 @media (max-width:640px){html{scroll-padding-top:132px}table.status-table th,table.status-table td{padding:8px 9px;font-size:.88rem}.glance-item{padding:12px 13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.post-card:hover,.related-card:hover,.save-btn:hover,.closing-cta:hover{transform:none}}
+/* Accessibility (11 Dec audit): skip link + same-size card heading level */
+.skip-link{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:12px 16px;z-index:9999;border-radius:0 0 8px 0;font-weight:600}
+.skip-link:focus{left:0}
+.post-card h2{font-size:1.08rem;margin:.4em 0;letter-spacing:normal;line-height:inherit}
+.post-card h2 a{text-decoration:none}
 """
 
 SAVED_JS = """/* Travel Rules Wire — saved articles. localStorage only, on this device.
@@ -828,7 +834,7 @@ SAVED_JS = """/* Travel Rules Wire — saved articles. localStorage only, on thi
     if (empty) empty.style.display = list.length ? "none" : "";
     listEl.innerHTML = list.map(function (x) {
       return '<article class="post-card"><p class="post-meta">' + esc(x.category) + '</p>' +
-        '<h3><a href="' + esc(x.url) + '">' + esc(x.title) + '</a></h3>' +
+        '<h2><a href="' + esc(x.url) + '">' + esc(x.title) + '</a></h2>' +
         '<p><a href="' + esc(x.url) + '">Read the Wire post \\u2192</a> ' +
         '<button type="button" class="save-btn" data-save data-slug="' + esc(x.slug) + '" data-title="' + esc(x.title) +
         '" data-url="' + esc(x.url) + '" data-category="' + esc(x.category) + '" aria-pressed="true">Saved \\u2713</button></p></article>';
@@ -898,7 +904,7 @@ def page_status_board():
                f'<td>{esc(checked)}</td></tr>')
     faq_html="".join(f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q,a in FAQS)
     body=f"""{header("/status-board/")}
-<main><section class="wrap page-head"><h1>Status board: every system, one table</h1>
+<main id="main" tabindex="-1"><section class="wrap page-head"><h1>Status board: every system, one table</h1>
 <p class="lede">Every travel authorisation and digital arrival form the Wire desk tracks, on one page: what it is, whether it is live, the official fee, the one official site, and the date we last checked it against that site. If a figure here ever disagrees with the official site, the official site wins — tell us and we will log the change.</p>
 <p class="post-meta">Board checked on 5 December 2026 · Rows carry their own last-checked dates where a system was not re-opened in this pass</p></section>
 <section class="wrap"><div class="table-scroll"><table class="status-table">
