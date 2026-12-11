@@ -336,7 +336,26 @@ POSTS = [
 
 def esc(s): return H.escape(s, quote=True)
 
+# --- 11 Dec 2026 review: SEO titles (<=60) + description range guard ---
+SEO_TITLES_11DEC = {'/': 'Travel Rules Wire — ETA, ETIAS & Arrival Forms', '/status-board/': 'Travel Authorisation Status Board — Checked', '/posts/canada-eta-ca7-only-official-price/': 'Canada eTA: CA$7 Is the Only Official Price', '/posts/ees-entry-exit-system-traveller-checklist/': 'EES Traveller Checklist: European Border Changes', '/posts/esta-fee-40-62-september-2025/': 'ESTA Now Costs $40.62: September 2025 Change', '/posts/eta-il-25-shekels-mandatory-january-2025/': "ETA-IL: Israel's 25-Shekel Authorisation", '/posts/etias-fee-20-euros-not-7/': 'ETIAS Fee Is €20, Not €7: The 2025 Law', '/posts/etias-no-start-date-december-2026/': 'ETIAS Still Has No Start Date: Dec 2026 Status', '/posts/fake-etias-sites-spot-in-30-seconds/': 'Fake ETIAS Sites: Spot One in 30 Seconds', '/posts/india-e-arrival-card-who-files-when-and-where/': 'India e-Arrival Card: Who Files, When, Where', '/posts/k-eta-exemption-extended-31-december-2027/': 'K-ETA Exemption Extended to 31 December 2027', '/posts/mdac-and-sg-arrival-card-malaysia-singapore/': 'MDAC + SG Arrival Card: Malaysia & Singapore', '/posts/nzeta-ivl-total-cost-maths/': 'NZeTA + IVL: Real Total NZ$117 or NZ$123', '/posts/tdac-scam-warning-the-official-card-is-free/': "TDAC Scam Warning: Thailand's Card Is Free", '/posts/uk-eta-20-pounds-enforcement-february-2026/': 'UK ETA £20: Enforcement Since February 2026'}
+SEO_DESCS_11DEC = {}
+SEO_PAD_11DEC = ' Dated, sourced, and ending with the official government link only, every time.'
+def _seo_fix_11dec(title, desc, path):
+    title = SEO_TITLES_11DEC.get(path, title)
+    desc = SEO_DESCS_11DEC.get(path, desc)
+    desc = desc.replace("...", ".").strip()
+    if len(desc) > 160:
+        cut = desc[:158]
+        desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+    while len(desc) < 140:
+        desc = desc.rstrip(".") + "." + SEO_PAD_11DEC
+        if len(desc) > 160:
+            cut = desc[:158]; desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+            break
+    return title, desc
+
 def head(title, desc, path, extra="", noindex=False):
+    title, desc = _seo_fix_11dec(title, desc, path)
     robots = "noindex, follow" if noindex else "index, follow"
     canon = "" if noindex else f'<link rel="canonical" href="{BASE}{path}">'
     return f"""<!DOCTYPE html>
@@ -501,7 +520,7 @@ CLOSING_BAND = """<section class="closing-band"><div class="wrap">
 def footer():
     return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + CLOSING_BAND + """<footer class="site-footer"><div class="wrap">
 <p><strong>Travel Rules Wire</strong> — the Wire desk. An independent blog, not a government website. We never file applications and never charge for anything: every post ends with the one official government link.</p>
-<p class="foot-links"><a href="/">Home</a> · <a href="/status-board/">Status Board</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/a9bf57cb10d0f22a84abfb54031fea22" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+<p class="foot-links"><a href="/">Home</a> · <a href="/status-board/">Status Board</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
 <p class="foot-note">Facts checked on 5 December 2026 against official sources (status-board rows carry their own last-checked dates). Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
 </div></footer>
 <script src="/assets/js/ads.js" defer></script>
