@@ -618,10 +618,9 @@ def page_home():
     body=f"""{header("/")}
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap">
-<p class="hero-kicker">THE WIRE DESK · DATED · SOURCED · OFFICIAL LINKS ONLY</p>
 <h1>Know the <span class="hl">real fee</span> and the official link — before you travel.</h1>
-<p class="lede">Travel Rules Wire is the dated change-log for travel authorisations — ETIAS, UK ETA, ESTA, K-ETA — and digital arrival forms. Every fee rise, delay and launch, checked against the official government source and stamped with the date we checked it. No rumours, no look-alike links.</p>
-<p class="hero-free">{len(POSTS)} in-depth posts · free to read · no sign-up</p>
+<p class="lede">The dated change-log for ETIAS, UK ETA, ESTA, K-ETA and arrival forms. Every fee, delay and launch checked against the official source, stamped with the date. No rumours, no look-alike links.</p>
+<p class="hero-free">{len(POSTS)} in-depth posts, free to read</p>
 <p class="hero-note">The Wire covers the systems and routes it has checked so far — and travel rules change, so always confirm on the official site before you travel.</p>
 <label class="search-label">Search the Wire <input type="search" id="wire-search" placeholder="Try: ETIAS fee, UK ETA, ESTA, scam…" autocomplete="off"></label>
 <div id="search-results" aria-live="polite"></div>
@@ -794,6 +793,21 @@ h1,h2{text-wrap:balance}
 .skip-link:focus{left:0}
 .post-card h2{font-size:1.08rem;margin:.4em 0;letter-spacing:normal;line-height:inherit}
 .post-card h2 a{text-decoration:none}
+
+/* DESIGN REBUILD 16DEC — Travel Rules Wire: wire-desk identity.
+   White canvas, green masthead rule, dated status board as the hero proof. */
+.site-header{border-bottom:4px solid var(--accent)}
+.hero{background:#fff;color:var(--ink);padding:36px 0 0}
+.hero-kicker{display:none}
+.hero h1{color:var(--ink);font-size:clamp(2.2rem,4.4vw,3.2rem);line-height:1.12;max-width:18ch}
+.hero h1 .hl{background:none;color:var(--accent);text-decoration:underline 4px var(--accent);text-underline-offset:6px}
+.hero .lede{color:#333;max-width:58ch;font-size:1.08rem}
+.hero-free{font-weight:800;color:var(--accent)}
+.hero-note{color:#555;max-width:58ch}
+.hero input[type=search]{border:2px solid var(--ink);border-radius:10px}
+.glance{border:2px solid var(--ink);border-top:6px solid var(--accent);border-radius:6px;margin-top:28px;overflow:hidden}
+.glance-item strong{color:var(--accent);font-size:1.05rem}
+.eyebrow{display:none}
 """
 
 SAVED_JS = """/* Travel Rules Wire — saved articles. localStorage only, on this device.
@@ -863,7 +877,7 @@ def fix_ads_html(html, site):
     import re as _re
     # cache-bust loader + stylesheet so the fix reaches returning visitors
     html = _re.sub(r'ads\.js(\?v=[^"\']*)?', 'ads.js?v=adsfix16', html)
-    html = _re.sub(r'style\.css(\?v=[^"\']*)?', 'style.css?v=adsfix16', html)
+    html = _re.sub(r'style\.css(\?v=[^"\']*)?', 'style.css?v=design16', html)
     if 'ad-slot' not in html:
         return html
     NATIVE = '<div class="ad-slot native-slot" data-slot="native"></div>'
