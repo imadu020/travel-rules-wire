@@ -9,6 +9,21 @@ BASE = "https://travel-rules-wire.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CHECKED = "5 December 2026"
 CHECKED_LINE = "Checked on 5 Dec 2026"
+# 20 Dec 2026: only these systems were re-verified against official sources
+# (ETIAS, UK ETA, ESTA, Canada eTA, TDAC). All other posts/rows keep 4-5 Dec.
+RECHECKED_20DEC = {"etias-no-start-date-december-2026","etias-fee-20-euros-not-7",
+ "uk-eta-20-pounds-enforcement-february-2026","esta-fee-40-62-september-2025",
+ "canada-eta-ca7-only-official-price","tdac-scam-warning-the-official-card-is-free"}
+APPLIES = {
+ "etias-no-start-date-december-2026": "Applies to visa-exempt travelers to Europe, including US citizens — once ETIAS launches; nothing to apply for yet.",
+ "etias-fee-20-euros-not-7": "Applies to visa-exempt travelers to Europe, including US citizens — once ETIAS launches; nothing is payable yet.",
+ "uk-eta-20-pounds-enforcement-february-2026": "Applies to visa-exempt visitors to the UK, including US citizens.",
+ "esta-fee-40-62-september-2025": "Applies to Visa Waiver Program visitors traveling to the US — US citizens do not need ESTA.",
+ "canada-eta-ca7-only-official-price": "Applies to visa-exempt travelers flying to or transiting Canada; check your passport on the official site.",
+ "tdac-scam-warning-the-official-card-is-free": "Applies to travelers arriving in Thailand; the official card is free.",
+}
+def checked_line(p):
+    return "Checked on 20 Dec 2026" if p["slug"] in RECHECKED_20DEC else CHECKED_LINE
 INDEXNOW_KEY = "b6ef091f4edcc6deeea36c14e9e69e4a"
 ACCENT = "#00695C"
 
@@ -55,7 +70,7 @@ POSTS = [
       date="2026-12-05", date_label="5 December 2026", cats=["scam-alerts","arrival-forms"],
       desc="The Thailand Digital Arrival Card costs nothing on tdac.immigration.go.th — yet in March 2026 the Immigration Bureau reported at least 10% of arrivals had used fraudulent sites. How the fakes work and the 30-second test.",
       official="https://tdac.immigration.go.th", official_label="tdac.immigration.go.th — Official TDAC (Thai Immigration Bureau)",
-      source="Thai Immigration Bureau — official TDAC portal (whose own title states 'No Fees Required') and the Bureau's March 2026 reporting on fraudulent registration sites, read 5 December 2026",
+      source="Thai Immigration Bureau — official TDAC portal (whose own title states 'No Fees Required'), re-checked 20 December 2026; the Bureau's March 2026 reporting on fraudulent registration sites, read 5 December 2026",
       body=[
        ("h2","The one fact that defeats the whole scam"),
        ("p","The Thailand Digital Arrival Card — the TDAC — is free. Not discounted, not free-with-conditions: free, on the only official site, tdac.immigration.go.th, run by the Thai Immigration Bureau. The official portal's own page title says it outright: no fees required. Every traveller who has paid a website to submit a TDAC has paid for something the Thai government gives away, and in many cases has handed their passport details to a private company in the bargain. Keep that single fact in hand and the rest of this post is detail — but the detail matters, because this scam is measured, not rumoured."),
@@ -152,10 +167,10 @@ POSTS = [
       date="2026-12-05", date_label="5 December 2026", cats=["authorisations"],
       desc="Canada's eTA costs CAN$7 on the official Government of Canada site — and only there. Who needs one, the five-year validity, and the copycat sites charging many times more.",
       official="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html", official_label="Canada.ca — Electronic travel authorization (eTA), Government of Canada",
-      source="Government of Canada — official eTA page (canada.ca), read 5 December 2026",
+      source="Government of Canada — official eTA page (canada.ca), re-checked 20 December 2026",
       body=[
        ("h2","One price, stated in the government's own words"),
-       ("p","Some official pages bury their fee three clicks deep. Canada's does the opposite. The first lines of the Government of Canada's eTA page — the page the Wire desk re-read on 5 December 2026 — say this: this is the Government of Canada's official web page to apply for an electronic travel authorization to travel to, or transit through, Canada, and it only costs CAN$7. The emphasis is the government's own, and it is aimed squarely at the copycat industry this post is about. CA$7 is the whole official price. There is no processing fee, no service charge and no faster lane."),
+       ("p","Some official pages bury their fee three clicks deep. Canada's does the opposite. The first lines of the Government of Canada's eTA page — the page the Wire desk re-read on 20 December 2026 — say this: this is the Government of Canada's official web page to apply for an electronic travel authorization to travel to, or transit through, Canada, and it only costs CAN$7. The emphasis is the government's own, and it is aimed squarely at the copycat industry this post is about. CA$7 is the whole official price. There is no processing fee, no service charge and no faster lane."),
        ("h2","What the eTA is"),
        ("p","The electronic travel authorization is an entry requirement for visa-exempt foreign nationals flying to, or transiting through, a Canadian airport. It is linked electronically to the passport you apply with — there is no sticker, no stamp and no document to print — and it is checked by your airline before boarding. It is not a visa, and it does not guarantee entry: a border services officer still makes the admission decision on arrival, as with every system the Wire desk covers."),
        ("h2","Who needs one — and who does not"),
@@ -200,7 +215,7 @@ POSTS = [
       date="2026-12-04", date_label="4 December 2026", cats=["authorisations"],
       desc="As of December 2026 ETIAS is not in operation and has no confirmed start date. What the official EU portal says now, what changed, and what to do instead.",
       official="https://travel-europe.europa.eu/etias_en", official_label="travel-europe.europa.eu — Official ETIAS portal (European Union)",
-      source="European Union — official ETIAS portal, travel-europe.europa.eu, read 4 December 2026",
+      source="European Union — official ETIAS portal, travel-europe.europa.eu, re-checked 20 December 2026",
       body=[
        ("h2","The short answer"),
        ("p","ETIAS is not running. As of December 2026 there is no application form to fill in, no fee to pay, and no confirmed start date. If you are travelling to Europe on a visa-exempt passport in the coming months, you travel exactly as before — with one real change at the border itself, the Entry/Exit System, which is already live and covered below."),
@@ -227,7 +242,7 @@ POSTS = [
       date="2026-12-03", date_label="3 December 2026", cats=["authorisations"],
       desc="The ETIAS fee is €20 by law — Delegated Regulation (EU) 2025/1411 of 16 July 2025 replaced the old €7 figure. Who pays, who is exempt, and why €7 persists.",
       official="https://travel-europe.europa.eu/etias_en", official_label="travel-europe.europa.eu — Official ETIAS portal (European Union)",
-      source="Commission Delegated Regulation (EU) 2025/1411 of 16 July 2025 (EUR-Lex, Official Journal) and the official ETIAS portal, read 4 December 2026",
+      source="Commission Delegated Regulation (EU) 2025/1411 of 16 July 2025 (EUR-Lex, Official Journal), read 4 December 2026; official ETIAS portal re-checked 20 December 2026",
       body=[
        ("h2","The number, and the law behind it"),
        ("p","When ETIAS eventually launches, an application will cost €20. Not €7. The €7 figure was real once — it was written into the original ETIAS regulation, Regulation (EU) 2018/1240, in 2018 — but it no longer is the law. On 16 July 2025 the European Commission adopted Delegated Regulation (EU) 2025/1411, which amended Article 18 of the 2018 regulation and replaced the fee with a single sentence: a travel authorisation fee of EUR 20 shall be paid by the applicant for each application."),
@@ -250,7 +265,7 @@ POSTS = [
       date="2026-12-02", date_label="2 December 2026", cats=["authorisations"],
       desc="The UK ETA costs £20 since April 2026 and has been strictly enforced since 25 February 2026 — carriers check before boarding. Who needs one, who cannot have one.",
       official="https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta", official_label="GOV.UK — Apply for an electronic travel authorisation (ETA)",
-      source="GOV.UK — ETA guidance and Home Office announcements, read 4 December 2026",
+      source="GOV.UK — ETA guidance, re-checked 20 December 2026; Home Office announcements read 4 December 2026",
       body=[
        ("h2","Two dates that define the UK ETA today"),
        ("p","The United Kingdom's Electronic Travel Authorisation is the most fully settled system the Wire desk covers, and its current shape is defined by two dates. On 25 February 2026, strict enforcement began: eligible visitors without an ETA could no longer expect to board. On 8 April 2026, the fee rose to £20. Everything else about the scheme — who needs it, how long it lasts, where to apply — hangs off those two facts."),
@@ -272,7 +287,7 @@ POSTS = [
       date="2026-12-01", date_label="1 December 2026", cats=["authorisations"],
       desc="ESTA rose from $21 to $40 on 30 September 2025 under Public Law 119-21, then to $40.62 by inflation adjustment in October 2026. The breakdown, sourced to CBP.",
       official="https://esta.cbp.dhs.gov", official_label="esta.cbp.dhs.gov — Official ESTA application (U.S. Customs and Border Protection)",
-      source="U.S. Customs and Border Protection — official ESTA site and Federal Register fee notices under Public Law 119-21, read 4 December 2026",
+      source="U.S. Customs and Border Protection — official ESTA fee guidance and Federal Register fee notices under Public Law 119-21, re-checked 20 December 2026",
       body=[
        ("h2","A fee that doubled — then kept moving"),
        ("p","For years, an ESTA cost $21, a figure so stable it felt permanent. It is not the price any more. On 30 September 2025 the fee rose to $40, and after the inflation adjustments the law now requires, the official ESTA site charges $40.62 for an approved application — the figure in force since 16 October 2026. A refused application costs $10.62, the processing portion, which every applicant pays."),
@@ -337,7 +352,7 @@ POSTS = [
 def esc(s): return H.escape(s, quote=True)
 
 # --- 11 Dec 2026 review: SEO titles (<=60) + description range guard ---
-SEO_TITLES_11DEC = {'/': 'Travel Rules Wire — ETA, ETIAS & Arrival Forms', '/status-board/': 'Travel Authorisation Status Board — Checked', '/posts/canada-eta-ca7-only-official-price/': 'Canada eTA: CA$7 Is the Only Official Price', '/posts/ees-entry-exit-system-traveller-checklist/': 'EES Traveller Checklist: European Border Changes', '/posts/esta-fee-40-62-september-2025/': 'ESTA Now Costs $40.62: September 2025 Change', '/posts/eta-il-25-shekels-mandatory-january-2025/': "ETA-IL: Israel's 25-Shekel Authorisation", '/posts/etias-fee-20-euros-not-7/': 'ETIAS Fee Is €20, Not €7: The 2025 Law', '/posts/etias-no-start-date-december-2026/': 'ETIAS Still Has No Start Date: Dec 2026 Status', '/posts/fake-etias-sites-spot-in-30-seconds/': 'Fake ETIAS Sites: Spot One in 30 Seconds', '/posts/india-e-arrival-card-who-files-when-and-where/': 'India e-Arrival Card: Who Files, When, Where', '/posts/k-eta-exemption-extended-31-december-2027/': 'K-ETA Exemption Extended to 31 December 2027', '/posts/mdac-and-sg-arrival-card-malaysia-singapore/': 'MDAC + SG Arrival Card: Malaysia & Singapore', '/posts/nzeta-ivl-total-cost-maths/': 'NZeTA + IVL: Real Total NZ$117 or NZ$123', '/posts/tdac-scam-warning-the-official-card-is-free/': "TDAC Scam Warning: Thailand's Card Is Free", '/posts/uk-eta-20-pounds-enforcement-february-2026/': 'UK ETA £20: Enforcement Since February 2026'}
+SEO_TITLES_11DEC = {'/': 'Travel Rules Wire — ETA, ETIAS & Arrival Forms', '/status-board/': 'Travel Authorization Status Board — Fees & Official Sites, Checked 20 Dec 2026', '/posts/canada-eta-ca7-only-official-price/': 'Canada eTA: CA$7 Is the Only Official Price', '/posts/ees-entry-exit-system-traveller-checklist/': 'EES Traveller Checklist: European Border Changes', '/posts/esta-fee-40-62-september-2025/': 'ESTA Now Costs $40.62: September 2025 Change', '/posts/eta-il-25-shekels-mandatory-january-2025/': "ETA-IL: Israel's 25-Shekel Authorisation", '/posts/etias-fee-20-euros-not-7/': 'ETIAS Fee Is €20, Not €7: The 2025 Law', '/posts/etias-no-start-date-december-2026/': 'ETIAS Still Has No Start Date: Dec 2026 Status', '/posts/fake-etias-sites-spot-in-30-seconds/': 'Fake ETIAS Sites: Spot One in 30 Seconds', '/posts/india-e-arrival-card-who-files-when-and-where/': 'India e-Arrival Card: Who Files, When, Where', '/posts/k-eta-exemption-extended-31-december-2027/': 'K-ETA Exemption Extended to 31 December 2027', '/posts/mdac-and-sg-arrival-card-malaysia-singapore/': 'MDAC + SG Arrival Card: Malaysia & Singapore', '/posts/nzeta-ivl-total-cost-maths/': 'NZeTA + IVL: Real Total NZ$117 or NZ$123', '/posts/tdac-scam-warning-the-official-card-is-free/': "TDAC Scam Warning: Thailand's Card Is Free", '/posts/uk-eta-20-pounds-enforcement-february-2026/': 'UK ETA £20: Enforcement Since February 2026'}
 SEO_DESCS_11DEC = {}
 SEO_PAD_11DEC = ' Dated, sourced, and ending with the official government link only, every time.'
 def _seo_fix_11dec(title, desc, path):
@@ -347,7 +362,7 @@ def _seo_fix_11dec(title, desc, path):
     if desc.endswith("..."):  # pre-truncated excerpt: drop partial last word, pad loop completes it
         desc = desc[:-3].rsplit(" ", 1)[0].rstrip(" ,;:\u2014-") + "."
     desc = desc.replace("...", ".")
-    _dangle = {"a","an","the","and","or","to","of","for","with","from","in","on","at","by","is","was","are","were","be","it","its","your","you"}
+    _dangle = {"a","an","the","and","or","to","of","for","with","from","in","on","at","by","is","was","are","were","be","it","its","your","you","every","each","all"}
     while desc.rstrip(".").rsplit(" ",1)[-1].lower() in _dangle or desc.rstrip(".").endswith(("’s","'s")):
         desc = desc.rstrip(".").rsplit(" ",1)[0].rstrip(" ,;:\u2014-") + "."
     if len(desc) > 160:
@@ -552,7 +567,7 @@ def footer():
     return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + CLOSING_BAND + """<footer class="site-footer"><div class="wrap">
 <p><strong>Travel Rules Wire</strong> — the Wire desk. An independent blog, not a government website. We never file applications and never charge for anything: every post ends with the one official government link.</p>
 <p class="foot-links"><a href="/">Home</a> · <a href="/status-board/">Status Board</a> · <a href="/category/authorisations/">Authorisations</a> · <a href="/category/arrival-forms/">Arrival Forms</a> · <a href="/category/scam-alerts/">Scam Alerts</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
-<p class="foot-note">Facts checked on 5 December 2026 against official sources (status-board rows carry their own last-checked dates). Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
+<p class="foot-note">Facts checked against official sources — five systems re-checked on 20 December 2026, the rest on 4–5 December 2026; every post and status-board row carries its own checked date. Rules change — always confirm on the official site before you travel. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p>
 </div></footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/saved.js" defer></script>
@@ -568,7 +583,7 @@ def website_schema():
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
 def article_schema(p):
-    data={"@context":"https://schema.org","@type":"Article","image":BASE+"/assets/og.png","inLanguage":"en","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"dateModified":p["date"],"mainEntityOfPage":BASE+f'/posts/{p["slug"]}/',"author":{"@type":"Organization","name":"Travel Rules Wire — the Wire desk"},"publisher":{"@type":"Organization","name":"Travel Rules Wire"}}
+    data={"@context":"https://schema.org","@type":"Article","image":BASE+"/assets/og.png","inLanguage":"en","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"dateModified":("2026-12-20" if p["slug"] in RECHECKED_20DEC else p["date"]),"mainEntityOfPage":BASE+f'/posts/{p["slug"]}/',"author":{"@type":"Organization","name":"Travel Rules Wire — the Wire desk"},"publisher":{"@type":"Organization","name":"Travel Rules Wire"}}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
 def cat_links(p):
@@ -613,7 +628,7 @@ def body_html(p, with_ad=False):
 def page_home():
     cards=cards_with_ad(POSTS)
     title="Travel Rules Wire — ETIAS, UK ETA, ESTA & Arrival Form Changes, Dated and Sourced"
-    desc="The dated change-log for travel authorisations and digital arrival forms: ETIAS delays, the €20 fee law, UK ETA at £20, ESTA at $40.62, K-ETA to 2027 — every post sourced to the official site."
+    desc="Dated travel-rule changes checked on official sources: ETIAS not live (€20 when it opens), UK ETA £20, ESTA $40.62, K-ETA exempt to 2027, free arrival cards."
     strip="""<div class="glance wrap"><div class="glance-item"><strong>ETIAS</strong><span>Not live · No start date · €20</span></div><div class="glance-item"><strong>EES</strong><span>Fully live 10 Apr 2026 · Free</span></div><div class="glance-item"><strong>UK ETA</strong><span>Live · £20 · Enforced 25 Feb 2026</span></div><div class="glance-item"><strong>ESTA</strong><span>Live · $40.62</span></div><div class="glance-item"><strong>K-ETA</strong><span>22 countries exempt to 31 Dec 2027</span></div><div class="glance-item"><strong>TDAC</strong><span>Free · ≥10% used fake sites (Mar 2026)</span></div></div>"""
     body=f"""{header("/")}
 <main id="main" tabindex="-1">
@@ -626,6 +641,7 @@ def page_home():
 <div id="search-results" aria-live="polite"></div>
 </div>{strip}</section>
 <section class="wrap"><p class="eyebrow">Latest posts</p><h2>Latest from the Wire desk</h2><div class="post-grid">{cards}</div></section>
+<section class="wrap" style="padding:8px 20px 28px"><h2>New guide</h2><p><a href="/etias-vs-esta-vs-uk-eta-vs-canada-eta/"><strong>ETIAS vs ESTA vs UK ETA vs Canada eTA</strong></a> — one table: fees, validity, status, official sites.</p></section>
 <section class="band-tint"><div class="wrap"><p class="eyebrow">Status board</p><h2>Every system, one status board</h2><p>Sixteen authorisations and arrival forms — ETIAS to Laos's LDIF — with live status, the official fee, the one official site and a last-checked date for each: the <a href="/status-board/">Travel Rules Wire status board</a>.</p></div></section>
 <section class="wrap"><p class="eyebrow">Your trip</p><h2>Check your actual trip</h2><p>Reading about a system is step one. Step two is checking your own passport and dates: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> checks authorisations (ETIAS, ESTA, UK ETA, K-ETA and more), and <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> checks digital arrival forms and their filing windows. Both are free, and both link only to official government sites.</p></section>
 </main>
@@ -641,10 +657,11 @@ def page_post(p):
 <main id="main" tabindex="-1"><article class="wrap post">
 <p class="crumb"><a href="/">Home</a> / {cat_links(p)}</p>
 <h1>{esc(p["title"])}</h1>
-<p class="post-meta">By the Wire desk · {p["date_label"]} · {CHECKED_LINE}</p>
+<p class="post-meta">By the Wire desk · {p["date_label"]} · {checked_line(p)}</p>
+{("<p class=\"post-meta\">"+esc(APPLIES[p["slug"]])+"</p>") if p["slug"] in APPLIES else ""}
 <p>{save_button(p)}</p>
 {body_html(p, with_ad=True)}
-<div class="source-box"><h2>Official source — the only link you need</h2><p><a href="{p["official"]}" target="_blank" rel="noopener">{esc(p["official_label"])}</a></p><p class="src">Source: {esc(p["source"])}. {CHECKED_LINE}. Confirm on the official site before you travel — rules change.</p></div>
+<div class="source-box"><h2>Official source — the only link you need</h2><p><a href="{p["official"]}" target="_blank" rel="noopener">{esc(p["official_label"])}</a></p><p class="src">Source: {esc(p["source"])}. {checked_line(p)}. Confirm on the official site before you travel — rules change.</p></div>
 <p>More checks: <a href="https://eta-atlas.pages.dev">ETA Atlas — authorisation checker</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas — arrival form checker</a></p>
 </article>
 <section class="wrap"><h2>More from the Wire</h2><div class="post-grid">{others}</div></section>
@@ -1065,16 +1082,16 @@ def write(path, content):
 
 STATUS_ROWS = [
  # system, where, status, fee, official url, official label, checked
- ("ETIAS", "European Union — 30 countries", "Announced — no start date", "€20 when it opens; nothing is payable now", "https://travel-europe.europa.eu/etias_en", "travel-europe.europa.eu — Official ETIAS portal (EU)", "5 Dec 2026"),
+ ("ETIAS", "European Union — 30 countries", "Announced — no start date", "€20 when it opens; nothing is payable now", "https://travel-europe.europa.eu/etias_en", "travel-europe.europa.eu — Official ETIAS portal (EU)", "20 Dec 2026"),
  ("EES (Entry/Exit System)", "Schengen external borders", "Live — fully operational 10 Apr 2026", "Free — no application; registered at the border", "https://travel-europe.europa.eu/ees_en", "travel-europe.europa.eu — Official EES pages (EU)", "5 Dec 2026"),
- ("UK ETA", "United Kingdom", "Live — strictly enforced since 25 Feb 2026", "£20", "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta", "GOV.UK — Apply for an ETA", "5 Dec 2026"),
- ("ESTA", "United States", "Live", "$40.62 (a refusal costs the $10.62 processing part)", "https://esta.cbp.dhs.gov", "esta.cbp.dhs.gov — Official ESTA site (CBP)", "4 Dec 2026"),
+ ("UK ETA", "United Kingdom", "Live — strictly enforced since 25 Feb 2026", "£20", "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta", "GOV.UK — Apply for an ETA", "20 Dec 2026"),
+ ("ESTA", "United States", "Live", "$40.62 (a refusal costs the $10.62 processing part)", "https://esta.cbp.dhs.gov", "esta.cbp.dhs.gov — Official ESTA site (CBP)", "20 Dec 2026"),
  ("K-ETA", "South Korea", "Live — 22 countries/regions exempt until 31 Dec 2027", "₩10,000 for travellers who still need one", "https://www.k-eta.go.kr", "k-eta.go.kr — Official K-ETA site (Korea Immigration Service)", "4 Dec 2026"),
- ("Canada eTA", "Canada", "Live", "CA$7", "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html", "Canada.ca — Electronic travel authorization (Government of Canada)", "5 Dec 2026"),
+ ("Canada eTA", "Canada", "Live", "CA$7", "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html", "Canada.ca — Electronic travel authorization (Government of Canada)", "20 Dec 2026"),
  ("Australia ETA (subclass 601)", "Australia", "Live — app only", "AUD 20 app service charge; no visa application charge", "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601", "Home Affairs — Electronic Travel Authority (subclass 601)", "5 Dec 2026"),
  ("NZeTA + IVL", "New Zealand", "Live", "NZ$17 (app) or NZ$23 (web) + NZ$100 IVL = NZ$117 / NZ$123 total", "https://nzeta.immigration.govt.nz/", "Immigration New Zealand — official NZeTA site", "5 Dec 2026"),
  ("ETA-IL", "Israel", "Live — mandatory since 1 Jan 2025", "₪25", "https://israel-entry.piba.gov.il/", "israel-entry.piba.gov.il — Official ETA-IL portal (PIBA)", "5 Dec 2026"),
- ("TDAC", "Thailand — arrival form", "Live — since 1 May 2025", "Free — file within 3 days before arrival", "https://tdac.immigration.go.th", "tdac.immigration.go.th — Official TDAC (Thai Immigration Bureau)", "5 Dec 2026"),
+ ("TDAC", "Thailand — arrival form", "Live — since 1 May 2025", "Free — file within 3 days before arrival", "https://tdac.immigration.go.th", "tdac.immigration.go.th — Official TDAC (Thai Immigration Bureau)", "20 Dec 2026"),
  ("MDAC", "Malaysia — arrival form", "Live", "Free — file within 3 days before arrival", "https://imigresen-online.imi.gov.my/mdac/main", "Immigration Department of Malaysia — MDAC registration", "5 Dec 2026"),
  ("SG Arrival Card (SGAC)", "Singapore — arrival form", "Live", "Free — file within 3 days before arrival, arrival day included", "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card", "ICA — SG Arrival Card (Singapore)", "5 Dec 2026"),
  ("India e-Arrival Card", "India — arrival form", "Live — paper card abolished 1 Apr 2026", "Free — file within 72 hours before arrival", "https://indianvisaonline.gov.in/earrival", "Indian Visa Online — e-Arrival Card", "5 Dec 2026"),
@@ -1097,8 +1114,8 @@ def faq_schema():
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
 def page_status_board():
-    title="Status Board: Every Travel Authorisation & Arrival Form, Checked — Travel Rules Wire"
-    desc="One checked table of every major travel authorisation and digital arrival form: ETIAS, EES, UK ETA, ESTA, K-ETA, Canada eTA, Australia ETA, NZeTA + IVL, ETA-IL, TDAC, MDAC, SGAC, India e-Arrival, All Indonesia, Vietnam PAI and Laos LDIF — status, official fee, official site and last-checked date."
+    title="Travel Authorization Status Board — Fees & Official Sites, Checked 20 Dec 2026"
+    desc="Every major travel authorization and arrival form in one table: status, official fee, the one official site, and a last-checked date per row. ETIAS, UK ETA, ESTA and more."
     rows=""
     for name,where,status,fee,url,label,checked in STATUS_ROWS:
         rows+=(f'<tr><th scope="row">{esc(name)}<br><span class="muted">{esc(where)}</span></th>'
@@ -1108,8 +1125,8 @@ def page_status_board():
     faq_html="".join(f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q,a in FAQS)
     body=f"""{header("/status-board/")}
 <main id="main" tabindex="-1"><section class="wrap page-head"><h1>Status board: every system, one table</h1>
-<p class="lede">Every travel authorisation and digital arrival form the Wire desk tracks, on one page: what it is, whether it is live, the official fee, the one official site, and the date we last checked it against that site. If a figure here ever disagrees with the official site, the official site wins — tell us and we will log the change.</p>
-<p class="post-meta">Board checked on 5 December 2026 · Rows carry their own last-checked dates where a system was not re-opened in this pass</p></section>
+<p class="lede">Every travel authorization and digital arrival form the Wire desk tracks, on one page: what it is, whether it is live, the official fee, the one official site, and the date we last checked it against that site. If a figure here ever disagrees with the official site, the official site wins — tell us and we will log the change.</p>
+<p class="post-meta">Five systems re-checked on 20 December 2026 (ETIAS, UK ETA, ESTA, Canada eTA, TDAC) · Every row carries its own last-checked date — rows not re-opened keep their 4–5 December 2026 date</p></section>
 <section class="wrap"><div class="table-scroll"><table class="status-table">
 <thead><tr><th scope="col">System</th><th scope="col">Status</th><th scope="col">Official fee</th><th scope="col">Official site — the only link you need</th><th scope="col">Last checked</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
@@ -1141,7 +1158,9 @@ def main():
     write("logo.svg",LOGO_SVG)
     idx=[{"title":p["title"],"desc":p["desc"],"url":f'/posts/{p["slug"]}/',"date_label":p["date_label"],"text":" ".join(t for _,t in p["body"])} for p in POSTS]
     write("search-index.json",json.dumps(idx,ensure_ascii=False,indent=1))
-    items="".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-11</lastmod></url>\n' for u in urls if u != "/saved/")
+    changed20={"/","/status-board/","/etias-vs-esta-vs-uk-eta-vs-canada-eta/"}|{f"/posts/{x}/" for x in RECHECKED_20DEC}
+    allurls=[u for u in urls if u != "/saved/"]+["/etias-vs-esta-vs-uk-eta-vs-canada-eta/"]
+    items="".join(f'  <url><loc>{BASE}{u}</loc><lastmod>{"2026-12-20" if u in changed20 else "2026-12-11"}</lastmod></url>\n' for u in allurls)
     write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+items+"</urlset>\n")
     write("robots.txt",f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write("_headers","/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
