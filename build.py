@@ -64,12 +64,24 @@ ICONS = {
  "calc":'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0h.1"/>',
  "file":'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
  "lock":'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+ "x":'<path d="m7 7 10 10M17 7 7 17"/>',
+ "info":'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+ "search":'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+ "scale":'<path d="M12 4v16M6 20h12M12 6H5m7 0h7M5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6Zm14 0-2.5 6a3.5 3.5 0 0 0 5 0L19 6Z"/>',
+ "board":'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/>',
+ "news":'<rect x="4" y="5" width="14" height="15" rx="2"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2M8 9h6m-6 4h6m-6 4h4"/>',
+ "bookmark":'<path d="M7 4h10v16l-5-3.5L7 20Z"/>',
+ "route":'<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h.5" stroke-dasharray="3 3"/>',
+ "wallet":'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/>',
+ "flag":'<path d="M5 21V4m0 1h11l-2.5 3.5L16 12H5"/>',
 }
 def icon(name, size=20):
     return (f'<svg aria-hidden="true" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
             f'stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
+PILL_ICON = {"green":"check", "amber":"clock", "coral":"x", "blue":"info"}
 def pill(text, tone="blue"):
-    return f'<span class="pill pill-{tone}"><i></i>{esc(text)}</span>'
+    ic = "file" if text in CATEGORIES.values() else PILL_ICON.get(tone, "info")
+    return f'<span class="pill pill-{tone}">{icon(ic,12)}{esc(text)}</span>'
 def checked_html(date=CHECKED, label="Checked"):
     return f'<span class="checked">{icon("clock",14)}{label}: {date}</span>'
 def ad(slot):
@@ -82,16 +94,21 @@ NAV = [
  ("Scam Desk","warning",[("Fake Sites","/category/scam-alerts/","Spot the warning signs"),("Scam Alerts","/posts/fake-etias-sites-spot-in-30-seconds/","Read dated alerts")]),
  ("More","file",[("All Posts","/posts/","Browse the wire"),("About","/about/","How we check"),("Privacy","/privacy/","What stays in your browser")]),
 ]
+ITEM_ICON = {"Official-Site Checker":"shield","Paid a Middleman":"wallet","Fee Calculator":"calc",
+ "Status Board":"board","Compare":"scale","ETIAS":"flag","NZeTA":"flag","UK ETA":"flag","ESTA":"flag",
+ "K-ETA":"flag","TDAC":"flag","Fake Sites":"warning","Scam Alerts":"warning","All Posts":"news",
+ "About":"info","Privacy":"lock"}
 def logo():
     return ('<a class="logo" href="/" aria-label="Travel Rules Wire home">'
-            '<img src="/logo.svg" width="36" height="36" alt="">'
-            '<span class="logo-word">Travel<b>Rules</b></span><span class="logo-badge">WIRE</span></a>')
+            '<img src="/logo.svg?v=2" width="40" height="40" alt="">'
+            '<span class="logo-word">Travel<span class="blue">Rules</span></span>'
+            '<span class="logo-badge"><i aria-hidden="true"></i>WIRE</span></a>')
 def header(current=""):
     groups = ""
     for name, ic, items in NAV:
         idx = next((i for i,(_,u,_) in enumerate(items) if u == current), 0)
         links = "".join(
-            f'<a class="nav-item{" active" if i==idx else ""}" href="{u}"><span class="ic">{icon(ic,16)}</span>'
+            f'<a class="nav-item{" active" if i==idx else ""}" href="{u}"><span class="ic">{icon(ITEM_ICON.get(n,ic),17)}</span>'
             f'<span><strong>{esc(n)}</strong><span class="sub">{esc(s)}</span></span></a>'
             for i,(n,u,s) in enumerate(items))
         groups += (f'<div class="nav-group"><button type="button" class="nav-btn" aria-expanded="false" '
@@ -123,7 +140,7 @@ def footer():
 <p class="fine">Independent. Not a government website. We never file applications and never charge for anything. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p></div>
 <div class="footer-links">{links}</div>
 </div></footer>
-<script src="/assets/js/wire.js" defer></script>
+<script src="/assets/js/wire.js?v=logo28dec" defer></script>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/saved.js" defer></script>
 </body></html>
@@ -165,7 +182,7 @@ def head(title, desc, path, extra="", noindex=False, lang="en", hreflang=""):
 <meta name="twitter:image" content="{BASE}/assets/og.png">
 <meta name="theme-color" content="#06264D">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -174,7 +191,7 @@ def head(title, desc, path, extra="", noindex=False, lang="en", hreflang=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=wire27dec">
+<link rel="stylesheet" href="/assets/css/style.css?v=logo28dec">
 {crumb}{extra}</head>
 """
 def faq_block(items, title="FAQ"):
@@ -687,11 +704,20 @@ def page_404():
         "That page does not exist. Start from the Travel Rules Wire home page or check a site address.",
         "/404.html", noindex=True) + body
 
-LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" rx="10" fill="#06264D"/>
-  <path d="M6 21h6l3-7 4 13 4-6h4" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M30 14l6 2v5c0 4-6 6-6 6s-6-2-6-6v-5z" fill="#0E9F6E"/>
-  <path d="m27.5 20.5 1.7 1.7 3.3-3.4" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Travel Rules Wire">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B3D75"/><stop offset=".55" stop-color="#06264D"/><stop offset="1" stop-color="#041A36"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38D6F5"/><stop offset="1" stop-color="#2EE6A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="#2E7CD6" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M32 9.5 48.5 15.5v14c0 11.5-6.8 19.4-16.5 25C22.3 48.9 15.5 41 15.5 29.5v-14Z" fill="#0A3563" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M21.5 34h5.2l3.4-8.2 5 12.6 3.2-4.4h4.2" fill="none" stroke="url(#wire)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48.5" cy="15.5" r="4.6" fill="#2EE6A8" stroke="#06264D" stroke-width="2.4"/>
 </svg>
 """
 def write(path, content):
@@ -704,16 +730,34 @@ def write(path, content):
 def make_icons():
     from PIL import Image, ImageDraw
     def draw(size):
-        s = size / 40.0
-        img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        d = ImageDraw.Draw(img)
-        d.rounded_rectangle([0, 0, size-1, size-1], radius=10*s, fill=(6, 38, 77, 255))
-        pts = [(6,21),(12,21),(15,14),(19,27),(23,21),(27,21)]
-        d.line([(x*s, y*s) for x, y in pts], fill=(255,255,255,255), width=max(2,int(2*s)), joint="curve")
-        shield = [(30,14),(36,16),(36,21),(30,27),(24,21),(24,16)]
-        d.polygon([(x*s, y*s) for x, y in shield], fill=(14,159,110,255))
-        d.line([(27.5*s,20.5*s),(29.2*s,22.2*s),(32.5*s,18.8*s)], fill=(255,255,255,255), width=max(1,int(1.4*s)), joint="curve")
-        return img
+        from PIL import ImageDraw as ID
+        SS = 4  # supersample for smooth edges
+        S = size * SS
+        s = S / 64.0
+        img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        d = ID.Draw(img)
+        # vertical-ish gradient background clipped to squircle
+        grad = Image.new("RGBA", (S, S))
+        gd = ID.Draw(grad)
+        for y in range(S):
+            t = y / max(1, S - 1)
+            gd.line([(0, y), (S, y)], fill=(int(11 - 7*t), int(61 - 35*t), int(117 - 63*t), 255))
+        mask = Image.new("L", (S, S), 0)
+        ID.Draw(mask).rounded_rectangle([0, 0, S-1, S-1], radius=15*s, fill=255)
+        img.paste(grad, (0, 0), mask)
+        d = ID.Draw(img)
+        d.rounded_rectangle([1.5*s, 1.5*s, S-1.5*s, S-1.5*s], radius=13.5*s, outline=(46,124,214,115), width=max(1,int(1.5*s)))
+        shield = [(32,9.5),(48.5,15.5),(48.5,29.5),(46,40),(32,54.5),(18,40),(15.5,29.5),(15.5,15.5)]
+        d.polygon([(x*s, y*s) for x, y in shield], fill=(10,53,99,255))
+        d.line([(x*s, y*s) for x, y in shield + [shield[0]]], fill=(255,255,255,255), width=max(2,int(4*s)), joint="curve")
+        pts = [(21.5,34),(26.7,34),(30.1,25.8),(35.1,38.4),(38.3,34),(42.5,34)]
+        d.line([(x*s, y*s) for x, y in pts], fill=(56,214,245,255), width=max(2,int(4.2*s)), joint="curve")
+        for x, y in (pts[0], pts[-1]):
+            r = 2.1*s
+            d.ellipse([x*s-r, y*s-r, x*s+r, y*s+r], fill=(46,230,168,255))
+        cx, cy, r = 48.5*s, 15.5*s, 4.6*s
+        d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=(46,230,168,255), outline=(6,38,77,255), width=max(1,int(2.4*s)))
+        return img.resize((size, size), Image.LANCZOS)
     for name, size in [("favicon-16.png",16),("favicon-32.png",32),("favicon-48.png",48),
                        ("apple-touch-icon.png",180),("icon-192.png",192),("icon-512.png",512),("logo.png",512)]:
         draw(size).save(os.path.join(ROOT, name))

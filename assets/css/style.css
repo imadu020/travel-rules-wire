@@ -59,6 +59,7 @@ li{list-style:none}
 
 /* Pills */
 .pill{display:inline-flex;width:fit-content;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:800;white-space:nowrap;line-height:1.4}
+.pill svg{flex:none}
 .pill .dot{width:6px;height:6px;background:currentColor}
 .pill-blue{background:#E7F1FF;color:#134E9A}
 .pill-green{background:#DEF6ED;color:#08644A}
@@ -70,10 +71,11 @@ li{list-style:none}
 .header-in{display:flex;height:68px;align-items:center;justify-content:space-between;gap:12px}
 @media(min-width:1024px){.header-in{height:74px}}
 .logo{display:inline-flex;min-height:44px;flex:none;align-items:center;gap:10px;border-radius:8px}
-.logo img{width:36px;height:36px;border-radius:10px;background:var(--deep);display:block}
-.logo-word{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.055em;white-space:nowrap}
+.logo img{width:40px;height:40px;border-radius:11px;background:var(--deep);display:block;box-shadow:0 4px 14px rgba(6,38,77,.28)}
+.logo-word{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.055em;white-space:nowrap}
 .logo-word .blue{color:var(--blue)}
-.logo-badge{border-radius:6px;background:#E8F1FF;padding:4px 6px;font-size:.75rem;line-height:1;font-weight:800;letter-spacing:.04em;color:var(--link)}
+.logo-badge{display:inline-flex;align-items:center;gap:5px;border-radius:7px;background:linear-gradient(120deg,#06264D,#0066FF);padding:5px 7px;font-size:.72rem;line-height:1;font-weight:800;letter-spacing:.09em;color:#fff;box-shadow:0 3px 10px rgba(0,102,255,.28)}
+.logo-badge i{width:6px;height:6px;border-radius:50%;background:#2EE6A8;box-shadow:0 0 7px #2EE6A8}
 .main-nav{display:none;align-items:center;gap:12px}
 @media(min-width:1024px){.main-nav{display:flex}}
 @media(min-width:1280px){.main-nav{gap:20px}}
@@ -91,7 +93,7 @@ li{list-style:none}
 .nav-item.active{background:var(--tint-2);color:var(--link)}
 .nav-item strong{display:block}
 .nav-item .sub{display:block;color:var(--muted)}
-.nav-item .ic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;background:#fff;color:var(--link)}
+.nav-item .ic{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#EAF3FF,#DCEBFF);color:var(--link);border:1px solid #CFE3FA}
 .header-in .header-cta{display:none}
 @media(min-width:640px){.header-in .header-cta{display:inline-flex}}
 .menu-btn{display:grid;width:44px;height:44px;flex:none;place-items:center;border-radius:12px;border:1px solid var(--line);background:#fff}
@@ -214,7 +216,7 @@ button.plain,a.plain{background:none;border:0}
 .fee-card:hover{border-color:#96BBEF}
 .fee-card .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .fee-card .top svg{color:var(--link)}
-.fee-code{display:grid;width:40px;height:40px;place-items:center;border-radius:12px;background:var(--tint);font-size:.75rem;font-weight:800;letter-spacing:.04em;color:var(--link)}
+.fee-code{display:grid;width:42px;height:42px;place-items:center;border-radius:13px;background:linear-gradient(145deg,#06264D,#0066FF);color:#fff;box-shadow:0 4px 12px rgba(6,38,77,.22);font-size:.75rem;font-weight:800;letter-spacing:.04em}
 .fee-name{display:block;margin-top:12px;font-weight:700}
 .fee-amt{display:block;font-family:var(--display);font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800;letter-spacing:-.045em;line-height:1.15}
 .fee-card .checked{margin-top:4px}

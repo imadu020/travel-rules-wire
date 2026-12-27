@@ -147,6 +147,9 @@
   /* ---------- Verdict rendering (prototype Verdict markup) ---------- */
   var ICON_EXTERNAL = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 19 5m-8 0h8v8"/><path d="M18 14v5H5V6h5"/></svg>';
   var ICON_ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
+  var ICON_CHECK = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>';
+  var ICON_X = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>';
+  var ICON_INFO = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>';
   var ICON_CLOCK = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
   function feeLine(s) {
@@ -161,7 +164,7 @@
     var official = result.type === 'official';
     var tone = official ? 'green' : result.type === 'fake' ? 'coral' : 'amber';
     var label = official ? 'Official' : result.type === 'fake' ? 'Not official' : 'Unknown';
-    var html = '<div class="v-top"><span class="pill pill-' + tone + '"><span class="dot"></span>' + label + '</span>';
+    var html = '<div class="v-top"><span class="pill pill-' + tone + '">' + (official ? ICON_CHECK : result.type === 'fake' ? ICON_X : ICON_INFO) + label + '</span>';
     if (s && s.checked) html += '<span class="checked">' + ICON_CLOCK + 'Checked: ' + esc(s.checked) + '</span>';
     html += '</div><p class="v-host">' + esc(result.host) + '</p>';
     if (s && official) html += '<p class="v-line">' + esc(feeLine(s)) + '</p>';
@@ -200,7 +203,7 @@
   function setPill(el, system) {
     if (!el || !system) return;
     el.className = 'pill ' + (system.status === 'Not live' ? 'pill-amber' : 'pill-green');
-    el.innerHTML = '<span class="dot"></span>' + esc(system.status || '');
+    el.innerHTML = (system.status === 'Not live' ? ICON_CLOCK.replace('14','12').replace('14','12') : ICON_CHECK) + esc(system.status || '');
   }
   function setOfficialLink(el, system) {
     if (!el || !system) return;
