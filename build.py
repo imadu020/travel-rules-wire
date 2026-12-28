@@ -142,7 +142,7 @@ def footer():
 </div></footer>
 <script src="/assets/js/wire.js?v=logo28dec" defer></script>
 <script src="/assets/js/ads.js" defer></script>
-<script src="/assets/js/saved.js" defer></script>
+<script src="/assets/js/saved.js" defer></script><script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}})</script>
 </body></html>
 """
 def head(title, desc, path, extra="", noindex=False, lang="en", hreflang=""):
