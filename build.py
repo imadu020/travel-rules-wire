@@ -145,8 +145,24 @@ def footer():
 <script src="/assets/js/saved.js" defer></script><script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}})</script>
 </body></html>
 """
+META_DESC = {  # SEO 28 Dec: concise keyword metas only; visible card text unchanged
+ "/posts/nzeta-ivl-total-cost-maths/": "NZeTA cost 2026: NZ$17 app or NZ$23 web plus NZ$100 IVL = NZ$117 or NZ$123 total. Official Immigration New Zealand fee, IVL exemptions and who pays.",
+ "/posts/etias-no-start-date-december-2026/": "When does ETIAS start? Not live yet. Planned Apr-Jun 2027, fee \u20ac20, nothing to pay today. Official EU status and how to spot fake ETIAS sites.",
+ "/posts/canada-eta-ca7-only-official-price/": "Canada eTA cost: CA$7 is the only official price. Any site charging more is a middleman. Official link, validity and who needs an eTA.",
+ "/posts/ees-entry-exit-system-traveller-checklist/": "EES entry/exit system checklist: free, live at European borders. What changes for non-EU travelers, fingerprints, photo and 90/180-day rule.",
+ "/posts/eta-il-25-shekels-mandatory-january-2025/": "ETA-IL cost: Israel electronic travel authorization is 25 shekels, mandatory since 1 Jan 2025. Official link, who must apply and validity.",
+ "/posts/india-e-arrival-card-who-files-when-and-where/": "India e-Arrival Card: free, who must file, 72-hour window and the official link. Do not pay a middleman for a free arrival card.",
+ "/posts/k-eta-exemption-extended-31-december-2027/": "K-ETA exemption extended to 31 Dec 2027 for exempt countries. K-ETA fee \u20a910,000 where required, official link and who still must apply.",
+ "/posts/mdac-and-sg-arrival-card-malaysia-singapore/": "MDAC Malaysia and SG Arrival Card Singapore: both free. Who files, deadlines and official links for each digital arrival card.",
+ "/posts/tdac-scam-warning-the-official-card-is-free/": "Thailand TDAC is free: the official Thailand Digital Arrival Card costs nothing. Spot TDAC scam sites charging a fee, official link inside.",
+ "/posts/uk-eta-20-pounds-enforcement-february-2026/": "UK ETA cost \u00a320, enforced since Feb 2026. Official GOV.UK link, who needs a UK ETA, validity and how long approval takes.",
+ "/checker/": "Is this ETA site real? Paste a travel authorization URL for an official, not-official or unknown verdict, the real fee and the one official link.",
+ "/fee-calculator/": "ETA fee calculator: family total at official prices. NZeTA NZ$117 app / NZ$123 web with IVL, ETIAS \u20ac20 planned, UK ETA \u00a320, ESTA $40.62.",
+}
 def head(title, desc, path, extra="", noindex=False, lang="en", hreflang=""):
-    title, desc = us(title), us(desc)
+    title, desc = us(title), us(META_DESC.get(path, desc))
+    if len(title) > 62 and title.endswith(" | Travel Rules Wire"):
+        title = title[: -len(" | Travel Rules Wire")]  # keyword front kept exact; brand in og:site_name
     robots = "noindex, follow" if noindex else "index, follow"
     canon = "" if noindex else f'<link rel="canonical" href="{BASE}{path}">'
     crumb = ""
@@ -528,7 +544,7 @@ def page_post(p):
                     '<a class="btn btn-secondary" href="/de/nzeta-kosten/" hreflang="de">DE</a></div>')
     schema = {"@context":"https://schema.org","@type":"Article","image":BASE+"/assets/og.png","inLanguage":"en",
         "headline":post_title(p),"description":us(p["desc"]),"datePublished":p["date"],
-        "dateModified":"2026-12-27" if checked == CHECKED else p["date"],
+        "dateModified":"2026-12-28",
         "mainEntityOfPage":BASE+f'/posts/{p["slug"]}/',
         "author":{"@type":"Organization","name":"Travel Rules Wire"},
         "publisher":{"@type":"Organization","name":"Travel Rules Wire"}}
@@ -818,12 +834,21 @@ def main():
     idx = [{"title":post_title(p),"desc":us(p["desc"]),"url":f'/posts/{p["slug"]}/',
             "date_label":p["date_label"],"text":" ".join(us(t) for _,t in p["body"])} for p in POSTS]
     write("search-index.json", json.dumps(idx, ensure_ascii=False, indent=1))
-    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-27</lastmod></url>\n' for u in urls)
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-28</lastmod></url>\n' for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/assets/css/*\n  Cache-Control: public, max-age=3600\n\n/assets/js/*\n  Cache-Control: public, max-age=3600\n\n/*.png\n  Cache-Control: public, max-age=604800\n\n/*.svg\n  Cache-Control: public, max-age=604800\n\n/*.ico\n  Cache-Control: public, max-age=604800\n")
     write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
-    llms = ["# Travel Rules Wire", "", "> Real fee. Official link. Before you pay. Independent, not a government website.", ""]
+    llms = ["# Travel Rules Wire", "", "> Real fee. Official link. Before you pay. Independent, not a government website.", "",
+      "## Key pages",
+      f"- [NZeTA cost: NZ$117 app or NZ$123 web, IVL included]({BASE}/posts/nzeta-ivl-total-cost-maths/)",
+      f"- [NZeTA Kosten: 117 NZ$ App oder 123 NZ$ Web, IVL inklusive]({BASE}/de/nzeta-kosten/)",
+      f"- [ETIAS start date: planned Apr-Jun 2027, not live yet]({BASE}/posts/etias-no-start-date-december-2026/)",
+      f"- [ETIAS fee is \u20ac20, not \u20ac7]({BASE}/posts/etias-fee-20-euros-not-7/)",
+      f"- [Official-site checker: is this ETA site real?]({BASE}/checker/)",
+      f"- [ETA fee calculator: family total]({BASE}/fee-calculator/)",
+      f"- [ETIAS vs ESTA vs UK ETA vs Canada eTA]({BASE}/etias-vs-esta-vs-uk-eta-vs-canada-eta/)",
+      "", "## All pages"]
     for u in urls:
         llms.append(f"- {BASE}{u}")
     write("llms.txt", "\n".join(llms) + "\n")

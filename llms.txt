@@ -2,6 +2,16 @@
 
 > Real fee. Official link. Before you pay. Independent, not a government website.
 
+## Key pages
+- [NZeTA cost: NZ$117 app or NZ$123 web, IVL included](https://travel-rules-wire.pages.dev/posts/nzeta-ivl-total-cost-maths/)
+- [NZeTA Kosten: 117 NZ$ App oder 123 NZ$ Web, IVL inklusive](https://travel-rules-wire.pages.dev/de/nzeta-kosten/)
+- [ETIAS start date: planned Apr-Jun 2027, not live yet](https://travel-rules-wire.pages.dev/posts/etias-no-start-date-december-2026/)
+- [ETIAS fee is €20, not €7](https://travel-rules-wire.pages.dev/posts/etias-fee-20-euros-not-7/)
+- [Official-site checker: is this ETA site real?](https://travel-rules-wire.pages.dev/checker/)
+- [ETA fee calculator: family total](https://travel-rules-wire.pages.dev/fee-calculator/)
+- [ETIAS vs ESTA vs UK ETA vs Canada eTA](https://travel-rules-wire.pages.dev/etias-vs-esta-vs-uk-eta-vs-canada-eta/)
+
+## All pages
 - https://travel-rules-wire.pages.dev/
 - https://travel-rules-wire.pages.dev/checker/
 - https://travel-rules-wire.pages.dev/fee-calculator/
