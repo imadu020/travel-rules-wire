@@ -137,10 +137,11 @@ def footer():
          ("Compare","/etias-vs-esta-vs-uk-eta-vs-canada-eta/"),("About","/about/"),("Privacy","/privacy/")])
     return f"""<footer class="site-footer"><div class="shell footer-in">
 <div>{logo()}<p class="tag">Real fee. Official link. Before you pay.</p>
+<p class="fine">Privacy: not verified yet (checker claim not independently verified). Fees and rules checked 27 Dec 2026. Official source per rule: not verified yet — confirm on the official portal before you travel or pay.</p>
 <p class="fine">Independent. Not a government website. We never file applications and never charge for anything. Sister sites: <a href="https://eta-atlas.pages.dev">ETA Atlas</a> · <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a></p></div>
 <div class="footer-links">{links}</div>
 </div></footer>
-<script src="/assets/js/wire.js?v=logo28dec" defer></script>
+<script src="/assets/js/wire.js?v=20270102" defer></script>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/saved.js" defer></script><script>if("serviceWorker" in navigator)addEventListener("load",function(){{navigator.serviceWorker.register("/sw.js").catch(function(){{}})}})</script>
 </body></html>

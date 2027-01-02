@@ -1,5 +1,5 @@
 /* Network-first service worker — cache is offline fallback only. */
-const CACHE = "wire-v1-28dec";
+const CACHE = "wire-v2-20270102";
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.add("/")).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
